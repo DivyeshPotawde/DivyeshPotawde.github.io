@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Divyesh Potawde — AI/ML Engineer · LLM apps, RAG &amp; FastAPI</title>
+  <meta name="description" content="Divyesh Potawde is an AI/ML engineer from Mumbai building LLM-powered apps with LangChain, LangGraph, RAG, Hugging Face and FastAPI. Scroll and watch this portfolio build itself live.">
+  <meta name="author" content="Divyesh Potawde">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#07070b" id="themeColor">
+  <link rel="canonical" href="https://divyeshpotawde.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Divyesh Potawde">
+  <meta property="og:title" content="Divyesh Potawde — AI/ML Engineer">
+  <meta property="og:description" content="LLM apps, RAG pipelines, LangGraph agents and FastAPI backends. A portfolio that builds itself live as you scroll.">
+  <meta property="og:url" content="https://divyeshpotawde.github.io/">
+  <meta property="og:image" content="https://divyeshpotawde.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Divyesh Potawde — AI/ML Engineer">
+  <meta name="twitter:description" content="LLM apps, RAG pipelines, LangGraph agents and FastAPI backends.">
+  <meta name="twitter:image" content="https://divyeshpotawde.github.io/assets/og.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="LLM-readable summary">
+
+  <script>
+    /* Runs before first paint: theme, js + reduced-motion flags, and a failsafe that
+       reveals the static page if the module bundle never boots. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('dp-theme');
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        d.setAttribute('data-theme', t);
+      } catch (e) {}
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduced');
+      setTimeout(function () { if (!window.__dpBooted) { d.classList.remove('js'); d.classList.add('nojs'); } }, 6000);
+    })();
+  </script>
+  <script nomodule>document.documentElement.classList.remove('js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;family=JetBrains+Mono:wght@400..700&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/main.css">
+
+  <link rel="modulepreload" href="assets/js/core.js">
+  <link rel="modulepreload" href="assets/js/build.js">
+  <link rel="modulepreload" href="assets/js/ui.js">
+  <link rel="modulepreload" href="assets/js/hero.js">
+  <link rel="modulepreload" href="assets/js/neural.js">
+  <link rel="modulepreload" href="assets/js/embedding.js">
+  <link rel="modulepreload" href="assets/js/loss.js">
+  <link rel="modulepreload" href="assets/js/projects.js">
+  <link rel="modulepreload" href="assets/js/pipeline.js">
+  <link rel="modulepreload" href="assets/js/chat.js">
+  <link rel="modulepreload" href="assets/js/github.js">
+  <script type="module" src="assets/js/main.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Divyesh Potawde",
+    "jobTitle": "AI/ML Engineer",
+    "url": "https://divyeshpotawde.github.io/",
+    "email": "mailto:divyeshpotawde45@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Mumbai — AC Patil College of Engineering" },
+    "worksFor": { "@type": "Organization", "name": "Gray Matrix Solutions Pvt. Ltd." },
+    "knowsAbout": ["Python", "SQL", "FastAPI", "MongoDB", "LangChain", "LangGraph", "Retrieval-Augmented Generation", "Hugging Face Transformers", "LoRA", "NLP", "Machine Learning", "Power BI"],
+    "sameAs": ["https://github.com/DivyeshPotawde", "https://www.linkedin.com/in/divyeshpotawde"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ============ Boot terminal (JS only) ============ -->
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot__term">
+      <div class="boot__bar"><i></i><i></i><i></i><span>zsh — npm run build:live</span></div>
+      <pre class="boot__log" id="bootLog"></pre>
+      <div class="boot__progress"><span class="boot__track"><i id="bootBar"></i></span><b id="bootPct">0%</b></div>
+    </div>
+    <button class="boot__skip" id="bootSkip" type="button" tabindex="-1">skip ↵</button>
+  </div>
+
+  <!-- ============ Fixed decorative layers ============ -->
+  <div class="bgfx" aria-hidden="true"><span class="bgfx__glow bgfx__glow--a"></span><span class="bgfx__glow bgfx__glow--b"></span></div>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas class="ruler ruler--x" id="rulerX" aria-hidden="true"></canvas>
+  <canvas class="ruler ruler--y" id="rulerY" aria-hidden="true"></canvas>
+  <div class="cursors" id="cursors" aria-hidden="true"></div>
+  <div class="you" id="you" aria-hidden="true"><span>you</span></div>
+  <div class="progress" aria-hidden="true"><i></i></div>
+
+  <!-- ============ Navigation ============ -->
+  <header class="nav" id="nav">
+    <a class="nav__logo" href="#top" aria-label="Divyesh Potawde, back to top">dp<span>/</span><em>potawde</em></a>
+    <nav class="nav__links" aria-label="Primary">
+      <span class="nav__pill" aria-hidden="true"></span>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#ask">Ask&nbsp;AI</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="nav__k" id="paletteBtn" type="button" aria-haspopup="dialog" aria-controls="palette" aria-label="Open command palette (Ctrl+K)"><kbd>⌘</kbd><kbd>K</kbd></button>
+      <button class="theme" id="themeBtn" type="button" aria-label="Switch to light mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><mask id="moonMask"><rect width="24" height="24" fill="#fff"/><circle class="theme__cut" cx="17" cy="7" r="5" fill="#000"/></mask><circle class="theme__core" cx="12" cy="12" r="5.5" mask="url(#moonMask)"/><g class="theme__rays"><path d="M12 1.8v2.4M12 19.8v2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M1.8 12h2.4M19.8 12h2.4M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></g></svg>
+      </button>
+      <button class="nav__menu" id="menuBtn" type="button" aria-haspopup="dialog" aria-controls="palette" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title" data-tab="hero.tsx">
+      <canvas class="hero__net" id="neural" aria-hidden="true"></canvas>
+      <div class="hero__inner wrap">
+        <p class="hero__status" data-b="drop" data-c="dt" data-intro="0.50,0.60"><span class="pulse"></span>Open to AI/ML roles · Mumbai, IN</p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__line" data-b="scramble" data-c="dv" data-intro="0.05,0.34">Divyesh</span>
+          <span class="hero__line hero__line--outline" data-b="scramble" data-c="dt" data-intro="0.20,0.48">Potawde</span>
+        </h1>
+        <p class="hero__role"><span data-b="type" data-c="cd" data-intro="0.34,0.55">AI/ML Engineer — building</span> <span class="rotator" id="rotator" aria-live="off">LLM apps</span></p>
+        <p class="hero__lede" data-b="words" data-c="cd" data-intro="0.56,0.82">AI &amp; Data Science graduate (CGPA 8.96) shipping LLM-powered apps with LangChain, LangGraph, RAG and FastAPI — from notebook to production API.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary magnetic" href="#projects" data-b="drop" data-c="dv" data-intro="0.60,0.72" data-hover="open">See the work <span aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost magnetic" href="#ask" data-b="drop" data-c="ds" data-intro="0.70,0.82" data-hover="chat">Ask my resume <span aria-hidden="true">✦</span></a>
+        </div>
+      </div>
+      <aside class="hero__card surface" data-b="draw" data-c="ds" data-intro="0.02,0.30" aria-label="Python REPL introduction">
+        <div class="code__bar"><span class="dots"><i></i><i></i><i></i></span>python3 — repl</div>
+<pre class="code__body" data-b="code" data-c="ds" data-intro="0.32,0.68"><code><span class="c">&gt;&gt;&gt;</span> <span class="kw">from</span> divyesh <span class="kw">import</span> Engineer
+<span class="c">&gt;&gt;&gt;</span> me = <span class="fn">Engineer</span>(city=<span class="s">"Mumbai"</span>)
+<span class="c">&gt;&gt;&gt;</span> me.stack[:<span class="n">4</span>]
+[<span class="s">'Python'</span>, <span class="s">'LangChain'</span>, <span class="s">'FastAPI'</span>, <span class="s">'MongoDB'</span>]
+<span class="c">&gt;&gt;&gt;</span> me.now
+<span class="s">'AI/ML Intern @ Gray Matrix Solutions'</span></code></pre>
+      </aside>
+      <div class="hero__meta wrap" aria-hidden="true">
+        <span class="hero__mouse"><i></i></span>
+        <span>// scroll to compile</span>
+        <span class="hero__time">Mumbai · <b class="clock" data-clock>--:--</b> IST</span>
+      </div>
+    </section>
+
+    <!-- ============ TAPES ============ -->
+    <div class="tapes" aria-hidden="true">
+      <div class="tape tape--a"><div class="tape__row" data-marquee="1">Python ✦ LangChain ✦ LangGraph ✦ RAG ✦ FastAPI ✦ Hugging Face ✦ LoRA ✦ MongoDB ✦&nbsp;</div></div>
+      <div class="tape tape--b"><div class="tape__row" data-marquee="-1">Embeddings ✦ Vector search ✦ Pydantic ✦ Redis ✦ ChromaDB ✦ FAISS ✦ Power BI ✦ SQL ✦&nbsp;</div></div>
+    </div>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="sec about" id="about" aria-labelledby="about-title" data-tab="model_card.yaml">
+      <div class="wrap">
+        <div class="tab" aria-hidden="true"><span class="tab__dot"></span>model_card.yaml<span class="tab__x">×</span><span class="tab__path">~/divyesh/about</span></div>
+        <header class="sec__head">
+          <p class="eyebrow" data-b="type" data-c="dt">01 — About</p>
+          <h2 class="sec__title" id="about-title" data-b="type" data-c="dv">A human model, <mark>fine-tuned</mark> on data &amp; AI.</h2>
+        </header>
+        <div class="about__grid">
+          <div class="about__text">
+            <p class="lede" data-b="words" data-c="cd">I'm an AI &amp; Data Science graduate from the University of Mumbai who likes turning messy data and fresh research into things people can actually use.</p>
+            <p data-b="words" data-c="cd">Right now I'm an AI/ML intern at Gray Matrix Solutions — building LangChain apps, RAG chatbots over YouTube transcripts and PDFs, FastAPI + MongoDB services, and fine-tuning transformers with LoRA. Before that I spent four years analysing market data and building Power BI dashboards for a trading startup.</p>
+            <p class="about__sig" data-b="type" data-c="dv">— Divyesh, probably refactoring a prompt right now.</p>
+          </div>
+          <figure class="code surface" data-b="draw" data-c="ds">
+            <figcaption class="code__bar"><span class="dots"><i></i><i></i><i></i></span>model_card.yaml</figcaption>
+<pre class="code__body code__body--yaml" data-b="code" data-c="cd" data-delay="0.26"><code><span class="c"># model_card.yaml</span>
+<span class="k">model</span>: <span class="s">divyesh-potawde</span>
+<span class="k">version</span>: <span class="n">2026.12</span>
+<span class="k">base</span>: <span class="s">B.E. AI &amp; Data Science · University of Mumbai</span>
+<span class="k">cgpa</span>: <span class="n">8.96</span> <span class="c">/ 10</span>
+<span class="k">fine_tuned_on</span>:
+  - <span class="s">python · sql · fastapi · mongodb</span>
+  - <span class="s">langchain · langgraph · rag · hugging face</span>
+  - <span class="s">scikit-learn · pandas · power bi</span>
+<span class="k">intended_use</span>: <span class="s">LLM apps, RAG, ML pipelines, APIs</span>
+<span class="k">deployed_at</span>: <span class="s">Gray Matrix Solutions (AI/ML Intern)</span>
+<span class="k">license</span>: <span class="s">open-to-opportunities</span></code></pre>
+          </figure>
+        </div>
+        <ul class="bento" role="list">
+          <li class="stat surface" data-b="draw" data-c="ds"><span class="stat__v"><span data-b="count" data-c="dt" data-delay="0.2">8.96</span></span><span class="stat__k">CGPA / 10</span><span class="stat__d">B.E. Artificial Intelligence &amp; Data Science</span></li>
+          <li class="stat surface stat--hot" data-b="draw" data-c="ds" data-delay="0.04"><span class="stat__v"><span data-b="count" data-c="dt" data-delay="0.24">10.0</span></span><span class="stat__k">SGPA · Rank #1</span><span class="stat__d">Top of the college in the third-year semester exams</span></li>
+          <li class="stat surface" data-b="draw" data-c="ds" data-delay="0.08"><span class="stat__v"><span data-b="count" data-c="dt" data-delay="0.28">2</span></span><span class="stat__k">Research papers</span><span class="stat__d">ICATM 2024 · PaperNova International Journal 2026</span></li>
+          <li class="stat surface" data-b="draw" data-c="ds"><span class="stat__v"><span data-b="count" data-c="dt" data-delay="0.2">200+</span></span><span class="stat__k">Hackers hosted</span><span class="stat__d">Co-lead organiser of HackUp 2026</span></li>
+          <li class="stat surface" data-b="draw" data-c="ds" data-delay="0.04"><span class="stat__v"><span data-b="count" data-c="dt" data-delay="0.24">4</span></span><span class="stat__k">Years in data</span><span class="stat__d">Market &amp; equity analytics at Smart Mind Trading</span></li>
+          <li class="stat surface" data-b="draw" data-c="ds" data-delay="0.08"><span class="stat__v"><span data-b="count" data-c="dt" data-delay="0.28" id="repoCount">10</span></span><span class="stat__k">Public repos</span><span class="stat__d">LangGraph, RAG, NLP &amp; FastAPI — all on GitHub</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="sec skills" id="skills" aria-labelledby="skills-title" data-tab="embeddings.py">
+      <div class="wrap">
+        <div class="tab" aria-hidden="true"><span class="tab__dot"></span>embeddings.py<span class="tab__x">×</span><span class="tab__path">~/divyesh/skills</span></div>
+        <header class="sec__head">
+          <p class="eyebrow" data-b="type" data-c="dt">02 — Skills</p>
+          <h2 class="sec__title" id="skills-title" data-b="type" data-c="dv">My stack, in <mark>embedding</mark> space.</h2>
+          <p class="sec__desc" data-b="words" data-c="cd">Every skill is a vector. Scroll to train the projection and related tools pull together into clusters. Drag to rotate, hover a point to inspect its neighbours.</p>
+        </header>
+      </div>
+      <div class="skills__grid wrap" id="skillsGrid">
+        <div class="skills__viz" id="skillsViz">
+          <canvas id="embed" role="img" aria-label="Interactive 3D embedding space where each skill is a point, clustered by category."></canvas>
+          <div class="viz__hud" aria-hidden="true"><span id="embIter">iter 0000</span><span id="embLoss">kl 4.200</span><span id="embFocus">all clusters</span></div>
+          <p class="viz__hint" aria-hidden="true">drag to rotate · hover a point</p>
+        </div>
+        <div class="skills__list" id="skillsList">
+          <article class="skill surface" data-cat="0" style="--sc: var(--lime)" data-b="draw" data-c="ds">
+            <h3><i class="sw"></i>Generative AI</h3>
+            <p>LLM apps that retrieve, reason and stay grounded.</p>
+            <ul class="chips" data-b="seq" data-c="dt" data-delay="0.2"><li>LangChain</li><li>LangGraph</li><li>LCEL</li><li>RAG</li><li>Embeddings</li><li>Text chunking</li><li>Vector stores</li><li>Retrievers</li><li>Structured output</li><li>Gemini</li><li>Groq</li></ul>
+          </article>
+          <article class="skill surface" data-cat="1" style="--sc: var(--violet)" data-b="draw" data-c="ds">
+            <h3><i class="sw"></i>Machine Learning &amp; NLP</h3>
+            <p>From TF-IDF baselines to LoRA-tuned transformers.</p>
+            <ul class="chips" data-b="seq" data-c="dt" data-delay="0.2"><li>scikit-learn</li><li>Hugging Face</li><li>Transformers</li><li>DistilBERT</li><li>LoRA / QLoRA</li><li>Sentiment analysis</li><li>Text classification</li><li>TF-IDF</li><li>Feature engineering</li><li>Regression</li></ul>
+          </article>
+          <article class="skill surface" data-cat="2" style="--sc: var(--cyan)" data-b="draw" data-c="ds">
+            <h3><i class="sw"></i>Backend &amp; APIs</h3>
+            <p>Typed, tested Python services that ship.</p>
+            <ul class="chips" data-b="seq" data-c="dt" data-delay="0.2"><li>FastAPI</li><li>Pydantic</li><li>REST APIs</li><li>JWT auth</li><li>RBAC</li><li>Docker</li><li>Streamlit</li><li>pytest</li><li>Postman</li></ul>
+          </article>
+          <article class="skill surface" data-cat="3" style="--sc: var(--pink)" data-b="draw" data-c="ds">
+            <h3><i class="sw"></i>Databases &amp; Vectors</h3>
+            <p>Documents, relations, caches and vector indexes.</p>
+            <ul class="chips" data-b="seq" data-c="dt" data-delay="0.2"><li>MongoDB</li><li>PyMongo</li><li>Atlas Vector Search</li><li>MySQL</li><li>Oracle SQL</li><li>Redis</li><li>ChromaDB</li><li>FAISS</li><li>Neo4j</li></ul>
+          </article>
+          <article class="skill surface" data-cat="4" style="--sc: var(--orange)" data-b="draw" data-c="ds">
+            <h3><i class="sw"></i>Data Analytics</h3>
+            <p>Four years of turning numbers into decisions.</p>
+            <ul class="chips" data-b="seq" data-c="dt" data-delay="0.2"><li>Pandas</li><li>NumPy</li><li>Matplotlib</li><li>EDA</li><li>Power BI</li><li>Excel</li></ul>
+          </article>
+          <article class="skill surface" data-cat="5" style="--sc: var(--blue)" data-b="draw" data-c="ds">
+            <h3><i class="sw"></i>Languages &amp; Tools</h3>
+            <p>The daily drivers.</p>
+            <ul class="chips" data-b="seq" data-c="dt" data-delay="0.2"><li>Python</li><li>SQL</li><li>C (basics)</li><li>Git</li><li>GitHub</li><li>VS Code</li><li>Google Colab</li><li>Oracle SQL Developer</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="sec xp" id="experience" aria-labelledby="xp-title" data-tab="training_log.csv">
+      <div class="wrap">
+        <div class="tab" aria-hidden="true"><span class="tab__dot"></span>training_log.csv<span class="tab__x">×</span><span class="tab__path">~/divyesh/experience</span></div>
+        <header class="sec__head">
+          <p class="eyebrow" data-b="type" data-c="dt">03 — Experience &amp; education</p>
+          <h2 class="sec__title" id="xp-title" data-b="type" data-c="dv">Pre-training → <mark>fine-tuning</mark>.</h2>
+          <p class="sec__desc" data-b="words" data-c="cd">Four checkpoints so far. The loss keeps going down and the curiosity keeps going up.</p>
+        </header>
+      </div>
+      <div class="xp__grid wrap" id="xpGrid">
+        <div class="xp__chart">
+          <figure class="chart surface" id="lossChart">
+            <figcaption class="chart__cap"><span><i class="lg lg--t"></i>train_loss</span><span><i class="lg lg--v"></i>val_loss</span><span class="chart__ep" id="lossEpoch">ckpt-00</span></figcaption>
+            <svg class="chart__svg" id="lossSvg" viewBox="0 0 600 360" role="img" aria-label="Decorative training loss curve that draws itself as you scroll through the experience timeline."></svg>
+            <div class="chart__read" aria-hidden="true"><span>step <b id="lsStep">0</b></span><span>train <b id="lsTrain">2.310</b></span><span>val <b id="lsVal">2.402</b></span></div>
+          </figure>
+        </div>
+        <ol class="xp__list" id="xpList">
+          <li class="job surface" data-ckpt="0" data-b="draw" data-c="ds">
+            <header class="job__head">
+              <p class="job__when"><span>ckpt-01</span>Dec 2020 — Dec 2024</p>
+              <h3 data-b="type" data-c="dv" data-delay="0.16">Research &amp; Data Analytics Associate</h3>
+              <p class="job__org">Smart Mind Trading (Startup) · Independent / part-time</p>
+            </header>
+            <ul class="job__pts">
+              <li data-b="words" data-c="cd" data-delay="0.12">Fundamental and technical analysis of listed companies using financial statements, price/volume data and technical indicators.</li>
+              <li data-b="words" data-c="cd" data-delay="0.12">Analysed market datasets in Excel to spot investment trends and weigh risk–return opportunities.</li>
+              <li data-b="words" data-c="cd" data-delay="0.12">Built Power BI dashboards and structured research reports with stock- and sector-level insights.</li>
+            </ul>
+            <ul class="chips chips--sm" data-b="seq" data-c="dt" data-delay="0.1"><li>Excel</li><li>Power BI</li><li>Equity research</li><li>Technical analysis</li></ul>
+          </li>
+          <li class="job surface" data-ckpt="1" data-b="draw" data-c="ds">
+            <header class="job__head">
+              <p class="job__when"><span>ckpt-02</span>2022 — 2026</p>
+              <h3 data-b="type" data-c="dv" data-delay="0.16">B.E. Artificial Intelligence &amp; Data Science</h3>
+              <p class="job__org">University of Mumbai · AC Patil College of Engineering · CGPA 8.96 / 10</p>
+            </header>
+            <ul class="job__pts">
+              <li data-b="words" data-c="cd" data-delay="0.12">Perfect 10 SGPA and 1st rank in college in the third-year semester examinations.</li>
+              <li data-b="words" data-c="cd" data-delay="0.12">Published TechFarm Nexus (ICATM 2024) and Swasthya Sathi AI (PaperNova International Journal, 2026).</li>
+              <li data-b="words" data-c="cd" data-delay="0.12">Aavishkar semi-finalist in 2023 and 2024; co-lead organiser of HackUp 2026.</li>
+              <li data-b="words" data-c="cd" data-delay="0.12">Before that: HSC at KC College, Mumbai (2022) and SSC at The Blossoms School (2020, 91.8%).</li>
+            </ul>
+          </li>
+          <li class="job surface" data-ckpt="2" data-b="draw" data-c="ds">
+            <header class="job__head">
+              <p class="job__when"><span>ckpt-03</span>Jul 2025 — Nov 2025</p>
+              <h3 data-b="type" data-c="dv" data-delay="0.16">Machine Learning Training Program</h3>
+              <p class="job__org">TechData Solutions</p>
+            </header>
+            <ul class="job__pts">
+              <li data-b="words" data-c="cd" data-delay="0.12">Data preprocessing, EDA and ML model building in a professional environment.</li>
+              <li data-b="words" data-c="cd" data-delay="0.12">Interactive Power BI dashboards that turned raw data into business insights.</li>
+              <li data-b="words" data-c="cd" data-delay="0.12">Worked with the team on practical data-science and analytics applications.</li>
+            </ul>
+            <ul class="chips chips--sm" data-b="seq" data-c="dt" data-delay="0.1"><li>Python</li><li>SQL</li><li>Machine learning</li><li>Power BI</li></ul>
+          </li>
+          <li class="job surface job--now" data-ckpt="3" data-b="draw" data-c="ds">
+            <header class="job__head">
+              <p class="job__when"><span>ckpt-04</span>Oct 2026 — Present <em class="live"><i></i>training</em></p>
+              <h3 data-b="type" data-c="dv" data-delay="0.16">AI/ML Intern</h3>
+              <p class="job__org">Gray Matrix Solutions Pvt. Ltd.</p>
+            </header>
+            <ul class="job__pts">
+              <li data-b="words" data-c="cd" data-delay="0.12">LLM-powered apps with LangChain for summarisation, classification, structured extraction and conversational AI.</li>
+              <li data-b="words" data-c="cd" data-delay="0.12">RAG chatbots that answer questions over YouTube transcripts and PDF documents.</li>
+              <li data-b="words" data-c="cd" data-delay="0.12">NLP fine-tuning with Hugging Face Transformers and LoRA; API testing with pytest and Postman.</li>
+              <li data-b="words" data-c="cd" data-delay="0.12">Python services and REST APIs with FastAPI, Pydantic, MongoDB and PyMongo — CRUD, validation and aggregation pipelines.</li>
+            </ul>
+            <ul class="chips chips--sm" data-b="seq" data-c="dt" data-delay="0.1"><li>LangChain</li><li>RAG</li><li>FastAPI</li><li>MongoDB</li><li>LoRA</li><li>pytest</li></ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="sec zoo" id="projects" aria-labelledby="zoo-title" data-tab="model_zoo/">
+      <div class="wrap">
+        <div class="tab" aria-hidden="true"><span class="tab__dot"></span>model_zoo/<span class="tab__x">×</span><span class="tab__path">~/divyesh/projects</span></div>
+        <header class="sec__head">
+          <p class="eyebrow" data-b="type" data-c="dt">04 — Projects</p>
+          <h2 class="sec__title" id="zoo-title" data-b="type" data-c="dv">Things I've trained, <mark>shipped</mark> &amp; open-sourced.</h2>
+          <p class="sec__desc" data-b="words" data-c="cd">Seven builds across agents, RAG, fine-tuning and backends. The snippets are illustrative; the repos are real.</p>
+        </header>
+      </div>
+      <div class="zoo__track" id="zooTrack">
+        <div class="zoo__stage" id="zooStage">
+          <div class="zoo__rail" id="zooRail" data-space="zoo">
+            <article class="proj surface" data-b="draw" data-c="ds">
+              <header class="proj__head"><span class="proj__no">01 / 07</span><span class="proj__kind">agent</span></header>
+              <h3 data-b="type" data-c="dv" data-delay="0.12">LangGraph Support Agent</h3>
+              <div class="code code--sm"><div class="code__bar"><span class="dots"><i></i><i></i><i></i></span>graph.py</div>
+<pre class="code__body" data-b="code" data-c="cd" data-delay="0.2"><code>g.<span class="fn">add_conditional_edges</span>(<span class="s">"router"</span>, route,
+    {<span class="s">"rag"</span>: <span class="s">"rag"</span>, <span class="s">"web"</span>: <span class="s">"search"</span>,
+     <span class="s">"direct"</span>: <span class="s">"respond"</span>})
+g.<span class="fn">add_edge</span>(<span class="s">"rag"</span>, <span class="s">"grader"</span>)  <span class="c"># ≤2 rewrites</span>
+ok = <span class="fn">interrupt</span>({<span class="s">"write"</span>: <span class="s">"sqlite"</span>})  <span class="c"># HITL</span></code></pre></div>
+              <p class="proj__desc">Customer-support agent that routes each question to RAG, web search or a direct answer, retries weak answers through a grader loop and asks a human before any database write.</p>
+              <ul class="chips chips--sm" data-b="seq" data-c="dt" data-delay="0.3"><li>LangGraph</li><li>Groq</li><li>FAISS</li><li>Tavily</li><li>SQLite</li><li>Streamlit</li></ul>
+              <p class="proj__links"><a href="https://github.com/DivyeshPotawde/langgraph-customer-support-agent" target="_blank" rel="noopener" data-hover="repo">Repo <span aria-hidden="true">↗</span></a></p>
+            </article>
+            <article class="proj surface" data-b="draw" data-c="ds">
+              <header class="proj__head"><span class="proj__no">02 / 07</span><span class="proj__kind">rag</span></header>
+              <h3 data-b="type" data-c="dv" data-delay="0.12">Document Intelligence RAG</h3>
+              <div class="code code--sm"><div class="code__bar"><span class="dots"><i></i><i></i><i></i></span>zsh</div>
+<pre class="code__body" data-b="code" data-c="cd" data-delay="0.2"><code><span class="c">$</span> curl -F file=@policy.pdf /api/ingest
+{<span class="s">"status"</span>: <span class="s">"indexed"</span>}
+<span class="c">$</span> curl /api/query -d <span class="s">'{"q": "refund window?"}'</span>
+{<span class="s">"answer"</span>: <span class="s">"30 days"</span>, <span class="s">"page"</span>: <span class="n">4</span>}</code></pre></div>
+              <p class="proj__desc">Upload PDFs, ask questions, get grounded answers with page-level citations — PyMuPDF extraction, LangChain chunking, Gemini embeddings, Atlas Vector Search and Groq generation.</p>
+              <ul class="chips chips--sm" data-b="seq" data-c="dt" data-delay="0.3"><li>FastAPI</li><li>MongoDB Atlas</li><li>Vector Search</li><li>Gemini</li><li>Groq</li><li>Streamlit</li></ul>
+              <p class="proj__links"><a href="https://github.com/DivyeshPotawde/Document-Intelligence-RAG" target="_blank" rel="noopener" data-hover="repo">Repo <span aria-hidden="true">↗</span></a></p>
+            </article>
+            <article class="proj surface" data-b="draw" data-c="ds">
+              <header class="proj__head"><span class="proj__no">03 / 07</span><span class="proj__kind">rag</span></header>
+              <h3 data-b="type" data-c="dv" data-delay="0.12">YouTube Transcript RAG Chatbot</h3>
+              <div class="code code--sm"><div class="code__bar"><span class="dots"><i></i><i></i><i></i></span>rag_chain.py</div>
+<pre class="code__body" data-b="code" data-c="cd" data-delay="0.2"><code>docs = <span class="fn">load_transcript</span>(video_url)
+chunks = splitter.<span class="fn">split_documents</span>(docs)
+db = Chroma.<span class="fn">from_documents</span>(chunks, emb)
+chain = retriever | prompt | llm
+chain.<span class="fn">invoke</span>(<span class="s">"What's the key takeaway?"</span>)</code></pre></div>
+              <p class="proj__desc">Ask a YouTube video questions instead of scrubbing through it: transcript extraction, cleaning and chunking, ChromaDB embeddings, semantic retrieval and LLM answers in Streamlit.</p>
+              <ul class="chips chips--sm" data-b="seq" data-c="dt" data-delay="0.3"><li>LangChain</li><li>ChromaDB</li><li>Embeddings</li><li>Streamlit</li></ul>
+              <p class="proj__links"><a href="https://github.com/DivyeshPotawde/rag-youtube-chatbot" target="_blank" rel="noopener" data-hover="repo">Repo <span aria-hidden="true">↗</span></a></p>
+            </article>
+            <article class="proj surface" data-b="draw" data-c="ds">
+              <header class="proj__head"><span class="proj__no">04 / 07</span><span class="proj__kind">llm</span></header>
+              <h3 data-b="type" data-c="dv" data-delay="0.12">LangChain Email Intelligence</h3>
+              <div class="code code--sm"><div class="code__bar"><span class="dots"><i></i><i></i><i></i></span>chains.py</div>
+<pre class="code__body" data-b="code" data-c="cd" data-delay="0.2"><code>chain = prompt | llm | <span class="fn">StrOutputParser</span>()
+extract = llm.<span class="fn">with_structured_output</span>(Email)
+extract.<span class="fn">invoke</span>(raw_email)
+<span class="c"># Email(category='Refund Request', ...)</span></code></pre></div>
+              <p class="proj__desc">Three LCEL chains — summarise, classify, rewrite — plus typed field extraction from 40 emails with Pydantic, and a Gemini-vs-Groq comparison by swapping one config variable.</p>
+              <ul class="chips chips--sm" data-b="seq" data-c="dt" data-delay="0.3"><li>LCEL</li><li>Gemini</li><li>Groq</li><li>Pydantic</li></ul>
+              <p class="proj__links"><a href="https://github.com/DivyeshPotawde/langchain-email-intelligence" target="_blank" rel="noopener" data-hover="repo">Repo <span aria-hidden="true">↗</span></a></p>
+            </article>
+            <article class="proj surface" data-b="draw" data-c="ds">
+              <header class="proj__head"><span class="proj__no">05 / 07</span><span class="proj__kind">fine-tune</span></header>
+              <h3 data-b="type" data-c="dv" data-delay="0.12">SentimentAI · LoRA DistilBERT</h3>
+              <div class="code code--sm"><div class="code__bar"><span class="dots"><i></i><i></i><i></i></span>train.py</div>
+<pre class="code__body" data-b="code" data-c="cd" data-delay="0.2"><code>cfg = <span class="fn">LoraConfig</span>(r=<span class="n">8</span>, lora_alpha=<span class="n">16</span>,
+    target_modules=[<span class="s">"q_lin"</span>, <span class="s">"v_lin"</span>])
+model = <span class="fn">get_peft_model</span>(distilbert, cfg)
+trainer.<span class="fn">train</span>()
+model.<span class="fn">push_to_hub</span>(repo_id)  <span class="c"># 🤗</span></code></pre></div>
+              <p class="proj__desc">Sentiment classifier fine-tuned from DistilBERT with LoRA adapters on Yelp reviews — preprocessing, evaluation and the trained model published on the Hugging Face Hub.</p>
+              <ul class="chips chips--sm" data-b="seq" data-c="dt" data-delay="0.3"><li>Hugging Face</li><li>DistilBERT</li><li>LoRA</li><li>Yelp Reviews</li></ul>
+              <p class="proj__links"><span class="tagline">Published on Hugging Face</span></p>
+            </article>
+            <article class="proj surface" data-b="draw" data-c="ds">
+              <header class="proj__head"><span class="proj__no">06 / 07</span><span class="proj__kind">backend</span></header>
+              <h3 data-b="type" data-c="dv" data-delay="0.12">API Rate Limiting System</h3>
+              <div class="code code--sm"><div class="code__bar"><span class="dots"><i></i><i></i><i></i></span>access.log</div>
+<pre class="code__body" data-b="code" data-c="cd" data-delay="0.2"><code>GET /api/items  <span class="s">200 OK</span>   <span class="c">4/5 left</span>
+GET /api/items  <span class="s">200 OK</span>   <span class="c">3/5 left</span>
+GET /api/items  <span class="s">200 OK</span>   <span class="c">0/5 left</span>
+GET /api/items  <span class="kw">429 Too Many Requests</span></code></pre></div>
+              <p class="proj__desc">Redis-backed rate limiting for FastAPI: every request is counted per client and window, and excess traffic is throttled to keep the API reliable.</p>
+              <ul class="chips chips--sm" data-b="seq" data-c="dt" data-delay="0.3"><li>FastAPI</li><li>Redis</li><li>Python</li></ul>
+              <p class="proj__links"><span class="tagline">Backend systems</span></p>
+            </article>
+            <article class="proj surface" data-b="draw" data-c="ds">
+              <header class="proj__head"><span class="proj__no">07 / 07</span><span class="proj__kind">research</span></header>
+              <h3 data-b="type" data-c="dv" data-delay="0.12">TechFarm Nexus</h3>
+              <div class="code code--sm"><div class="code__bar"><span class="dots"><i></i><i></i><i></i></span>nexus.py</div>
+<pre class="code__body" data-b="code" data-c="cd" data-delay="0.2"><code><span class="fn">recommend_crop</span>(N=<span class="n">90</span>, P=<span class="n">42</span>, K=<span class="n">43</span>,
+               ph=<span class="n">6.5</span>, rainfall=<span class="n">202</span>)
+<span class="c"># → 'rice'</span>
+<span class="fn">detect_disease</span>(leaf_img)  <span class="c"># → 'early_blight'</span></code></pre></div>
+              <p class="proj__desc">AI-integrated agriculture platform with crop recommendations, fertilizer suggestions and plant-disease detection on MySQL. Published at ICATM 2024; Aavishkar semi-finalist in 2023 and 2024.</p>
+              <ul class="chips chips--sm" data-b="seq" data-c="dt" data-delay="0.3"><li>Python</li><li>MySQL</li><li>Machine learning</li><li>ICATM 2024</li></ul>
+              <p class="proj__links"><span class="tagline">Published research paper</span></p>
+            </article>
+            <a class="proj proj--more" href="#github" data-hover="open">
+              <span class="proj__more-k">+ more</span>
+              <span class="proj__more-t">FastAPI auth, MongoDB modelling, NLP labs and more — straight from GitHub</span>
+              <span class="proj__more-a" aria-hidden="true">↓</span>
+            </a>
+          </div>
+          <div class="zoo__progress" aria-hidden="true"><span class="zoo__bar"><i id="zooBar"></i></span><span id="zooCount">01 / 07</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RAG PIPELINE ============ -->
+    <section class="sec rag" id="pipeline" aria-labelledby="rag-title" data-tab="rag_pipeline.py">
+      <div class="wrap">
+        <div class="tab" aria-hidden="true"><span class="tab__dot"></span>rag_pipeline.py<span class="tab__x">×</span><span class="tab__path">~/divyesh/how-i-build</span></div>
+        <header class="sec__head">
+          <p class="eyebrow" data-b="type" data-c="dt">05 — How I build</p>
+          <h2 class="sec__title" id="rag-title" data-b="type" data-c="dv">Watch a RAG pipeline <mark>index</mark> my resume.</h2>
+          <p class="sec__desc" data-b="words" data-c="cd">The same six steps behind my document and YouTube chatbots, scrubbed frame by frame by your scroll.</p>
+        </header>
+      </div>
+      <div class="rag__track" id="ragTrack">
+        <div class="rag__stage" id="ragStage">
+          <ol class="rag__steps wrap" id="ragSteps">
+            <li><b>01</b><span class="rag__name">Load</span><span class="rag__txt">Parse the PDF into clean text.</span></li>
+            <li><b>02</b><span class="rag__name">Chunk</span><span class="rag__txt">Split it into retrievable chunks.</span></li>
+            <li><b>03</b><span class="rag__name">Embed</span><span class="rag__txt">Turn each chunk into a vector.</span></li>
+            <li><b>04</b><span class="rag__name">Store</span><span class="rag__txt">Index vectors for similarity search.</span></li>
+            <li><b>05</b><span class="rag__name">Retrieve</span><span class="rag__txt">Embed the question, fetch top-k.</span></li>
+            <li><b>06</b><span class="rag__name">Generate</span><span class="rag__txt">Answer grounded in sources.</span></li>
+          </ol>
+          <div class="rag__canvas" id="ragCanvas" aria-hidden="true"></div>
+          <a class="btn btn--primary rag__cta magnetic" id="ragCta" href="#ask" data-hover="chat">Now ask it yourself <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ACHIEVEMENTS ============ -->
+    <section class="sec bench" id="achievements" aria-labelledby="bench-title" data-tab="benchmarks.json">
+      <div class="wrap">
+        <div class="tab" aria-hidden="true"><span class="tab__dot"></span>benchmarks.json<span class="tab__x">×</span><span class="tab__path">~/divyesh/achievements</span></div>
+        <header class="sec__head">
+          <p class="eyebrow" data-b="type" data-c="dt">06 — Achievements</p>
+          <h2 class="sec__title" id="bench-title" data-b="type" data-c="dv">Evals I've <mark>passed</mark>.</h2>
+        </header>
+        <div class="board surface" data-b="draw" data-c="ds">
+          <div class="board__head" aria-hidden="true"><span>#</span><span>benchmark</span><span>result</span><span>notes</span><span>status</span></div>
+          <ol class="board__rows">
+            <li class="row"><span class="row__n">01</span><span class="row__b" data-b="type" data-c="dv">Mumbai University · TE exams</span><span class="row__r" data-b="scramble" data-c="dt">SGPA 10.0 · Rank #1</span><span class="row__x">Top of the college in the third-year semester exams</span><span class="row__s" data-b="drop" data-c="cd"><i></i>passed</span></li>
+            <li class="row"><span class="row__n">02</span><span class="row__b" data-b="type" data-c="dv">Innovathon 2025</span><span class="row__r" data-b="scramble" data-c="dt">Runner-up</span><span class="row__x">Data Science track — a complete solution in 24 hours</span><span class="row__s" data-b="drop" data-c="cd"><i></i>passed</span></li>
+            <li class="row"><span class="row__n">03</span><span class="row__b" data-b="type" data-c="dv">HackUp 2026</span><span class="row__r" data-b="scramble" data-c="dt">Co-Lead Organiser</span><span class="row__x">200+ participants, mentors and multiple technical tracks</span><span class="row__s" data-b="drop" data-c="cd"><i></i>passed</span></li>
+            <li class="row"><span class="row__n">04</span><span class="row__b" data-b="type" data-c="dv">ICATM 2024</span><span class="row__r" data-b="scramble" data-c="dt">Paper published</span><span class="row__x">TechFarm Nexus — AI for agriculture</span><span class="row__s" data-b="drop" data-c="cd"><i></i>passed</span></li>
+            <li class="row"><span class="row__n">05</span><span class="row__b" data-b="type" data-c="dv">PaperNova Int'l Journal</span><span class="row__r" data-b="scramble" data-c="dt">Paper published</span><span class="row__x">Swasthya Sathi AI (2026)</span><span class="row__s" data-b="drop" data-c="cd"><i></i>passed</span></li>
+            <li class="row"><span class="row__n">06</span><span class="row__b" data-b="type" data-c="dv">Aavishkar 2023 &amp; 2024</span><span class="row__r" data-b="scramble" data-c="dt">Semi-finalist ×2</span><span class="row__x">Selected both years with TechFarm Nexus</span><span class="row__s" data-b="drop" data-c="cd"><i></i>passed</span></li>
+            <li class="row"><span class="row__n">07</span><span class="row__b" data-b="type" data-c="dv">QSpiders</span><span class="row__r" data-b="scramble" data-c="dt">Selected</span><span class="row__x">On-campus CSR IT Training Program</span><span class="row__s" data-b="drop" data-c="cd"><i></i>passed</span></li>
+          </ol>
+        </div>
+        <h3 class="certs__title" data-b="type" data-c="dv">Checkpoints loaded <span>(certifications)</span></h3>
+        <ul class="certs" data-b="seq" data-c="dt">
+          <li class="cert"><b>Deep Learning for Developers</b><span>Infosys Springboard</span></li>
+          <li class="cert"><b>Python Full Stack</b><span>Certification</span></li>
+          <li class="cert"><b>Neo4j Certified Professional</b><span>Graph Database Fundamentals</span></li>
+          <li class="cert"><b>Certified Ethical Hacker</b><span>CSEH + PRO</span></li>
+          <li class="cert"><b>Data Analytics &amp; Visualization</b><span>Anudip Foundation · Grade A1</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ GITHUB ============ -->
+    <section class="sec gh" id="github" aria-labelledby="gh-title" data-tab="open_weights/">
+      <div class="wrap">
+        <div class="tab" aria-hidden="true"><span class="tab__dot"></span>open_weights/<span class="tab__x">×</span><span class="tab__path">github.com/DivyeshPotawde</span></div>
+        <header class="sec__head">
+          <p class="eyebrow" data-b="type" data-c="dt">07 — Open source</p>
+          <h2 class="sec__title" id="gh-title" data-b="type" data-c="dv">Fresh <mark>commits</mark> from GitHub.</h2>
+          <p class="sec__desc" id="ghMeta" data-b="words" data-c="cd">Pulled live from the GitHub API when you visit, with a static snapshot as the fallback.</p>
+        </header>
+        <div class="repos" id="repos">
+          <a class="repo surface tilt" data-b="draw" data-c="ds" data-repo="langgraph-customer-support-agent" href="https://github.com/DivyeshPotawde/langgraph-customer-support-agent" target="_blank" rel="noopener"><span class="repo__name">langgraph-customer-support-agent</span><span class="repo__desc">AI customer-support agent built with LangGraph: conditional routing to RAG / web search / direct answer, grader-driven retry loop with max 2 rewrites, and human-in-the-loop approval via interrupt() before any SQLite write.</span><span class="repo__meta"><i class="lang" style="--lc:#3572A5"></i>Python<time datetime="2026-12-10T09:32:27Z">Dec 10, 2026</time></span></a>
+          <a class="repo surface tilt" data-b="draw" data-c="ds" data-repo="langchain-email-intelligence" href="https://github.com/DivyeshPotawde/langchain-email-intelligence" target="_blank" rel="noopener"><span class="repo__name">langchain-email-intelligence</span><span class="repo__desc">Three LCEL chains (summarise, classify, rewrite) with ChatPromptTemplate and StrOutputParser, with_structured_output and Pydantic to extract typed fields from 40 emails, and Gemini vs Groq compared by swapping a single config variable.</span><span class="repo__meta"><i class="lang" style="--lc:#3572A5"></i>Python<time datetime="2026-12-10T07:43:02Z">Dec 10, 2026</time></span></a>
+          <a class="repo surface tilt" data-b="draw" data-c="ds" data-repo="Document-Intelligence-RAG" href="https://github.com/DivyeshPotawde/Document-Intelligence-RAG" target="_blank" rel="noopener"><span class="repo__name">Document-Intelligence-RAG</span><span class="repo__desc">Production-grade RAG pipeline: upload PDFs, ask questions, get grounded answers with page citations. Built with FastAPI, MongoDB Atlas Vector Search, Gemini Embeddings, Groq LLM, and Streamlit.</span><span class="repo__meta"><i class="lang" style="--lc:#3572A5"></i>Python<time datetime="2026-12-10T07:25:44Z">Dec 10, 2026</time></span></a>
+          <a class="repo surface tilt" data-b="draw" data-c="ds" data-repo="FineTuning-NLP" href="https://github.com/DivyeshPotawde/FineTuning-NLP" target="_blank" rel="noopener"><span class="repo__name">FineTuning-NLP</span><span class="repo__desc">End-to-end NLP text classification: leakage-free dataset prep, reusable evaluation (accuracy, macro-F1, confusion matrix) and error analysis on TweetEval sentiment, with fine-tuning concepts (LoRA, QLoRA, Trainer).</span><span class="repo__meta"><i class="lang" style="--lc:#3572A5"></i>Python<time datetime="2026-12-10T07:11:06Z">Dec 10, 2026</time></span></a>
+          <a class="repo surface tilt" data-b="draw" data-c="ds" data-repo="NLP-Hugging-Face" href="https://github.com/DivyeshPotawde/NLP-Hugging-Face" target="_blank" rel="noopener"><span class="repo__name">NLP-Hugging-Face</span><span class="repo__desc">Hands-on NLP fundamentals — tokenizer comparison (BERT, GPT-2, T5), semantic search, SMS spam classification, and multilingual embeddings using Hugging Face and scikit-learn.</span><span class="repo__meta"><i class="lang" style="--lc:#DA5B0B"></i>Jupyter Notebook<time datetime="2026-12-10T06:38:32Z">Dec 10, 2026</time></span></a>
+          <a class="repo surface tilt" data-b="draw" data-c="ds" data-repo="FastAPI-MongoDB-CRUD-Authentication" href="https://github.com/DivyeshPotawde/FastAPI-MongoDB-CRUD-Authentication" target="_blank" rel="noopener"><span class="repo__name">FastAPI-MongoDB-CRUD-Authentication</span><span class="repo__desc">FastAPI module covering REST APIs, MongoDB CRUD, JWT authentication, role-based authorization, validation, testing, and Docker deployment.</span><span class="repo__meta"><i class="lang" style="--lc:#3572A5"></i>Python<time datetime="2026-12-08T07:03:14Z">Dec 8, 2026</time></span></a>
+          <a class="repo surface tilt" data-b="draw" data-c="ds" data-repo="MongoDB-Schema-Design-Aggregation" href="https://github.com/DivyeshPotawde/MongoDB-Schema-Design-Aggregation" target="_blank" rel="noopener"><span class="repo__name">MongoDB-Schema-Design-Aggregation</span><span class="repo__desc">Document modeling, schema design, PyMongo CRUD, query operators, indexing, aggregation pipelines, data validation, and backup and restore using Python.</span><span class="repo__meta"><i class="lang" style="--lc:#3572A5"></i>Python<time datetime="2026-12-07T10:24:34Z">Dec 7, 2026</time></span></a>
+          <a class="repo surface tilt" data-b="draw" data-c="ds" data-repo="Python-OOP-Bank-Accounts" href="https://github.com/DivyeshPotawde/Python-OOP-Bank-Accounts" target="_blank" rel="noopener"><span class="repo__name">Python-OOP-Bank-Accounts</span><span class="repo__desc">Python OOP module covering classes, inheritance, polymorphism, abstraction, decorators, the Factory pattern, context managers, exception handling, and unit testing.</span><span class="repo__meta"><i class="lang" style="--lc:#3572A5"></i>Python<time datetime="2026-12-07T09:32:00Z">Dec 7, 2026</time></span></a>
+          <a class="repo surface tilt" data-b="draw" data-c="ds" data-repo="rag-youtube-chatbot" href="https://github.com/DivyeshPotawde/rag-youtube-chatbot" target="_blank" rel="noopener"><span class="repo__name">rag-youtube-chatbot</span><span class="repo__desc">RAG-based YouTube chatbot using LangChain, embeddings and Streamlit that answers questions from the video.</span><span class="repo__meta"><i class="lang" style="--lc:#3572A5"></i>Python<time datetime="2026-12-04T06:41:47Z">Dec 4, 2026</time></span></a>
+        </div>
+        <p class="gh__more"><a class="btn btn--ghost magnetic" href="https://github.com/DivyeshPotawde?tab=repositories" target="_blank" rel="noopener" data-hover="open">All repositories on GitHub <span aria-hidden="true">↗</span></a></p>
+      </div>
+    </section>
+
+    <!-- ============ ASK MY RESUME ============ -->
+    <section class="sec ask" id="ask" aria-labelledby="ask-title" data-tab="inference.py">
+      <div class="wrap">
+        <div class="tab" aria-hidden="true"><span class="tab__dot"></span>inference.py<span class="tab__x">×</span><span class="tab__path">~/divyesh/ask</span></div>
+        <header class="sec__head">
+          <p class="eyebrow" data-b="type" data-c="dt">08 — Ask my resume</p>
+          <h2 class="sec__title" id="ask-title" data-b="type" data-c="dv">A tiny RAG model, <mark>running</mark> in your browser.</h2>
+          <p class="sec__desc" data-b="words" data-c="cd">No API keys, no server. A BM25 retriever indexes chunks of my resume and GitHub, then answers with citations and highlights the words it matched.</p>
+        </header>
+        <div class="chat surface" data-b="draw" data-c="ds">
+          <div class="chat__bar"><span class="dots"><i></i><i></i><i></i></span><span class="chat__file">inference.py</span><span class="chat__status" id="chatStatus"><i></i>model loaded · bm25</span></div>
+          <div class="chat__log" id="chatLog" role="log" aria-live="polite" aria-label="Conversation">
+            <div class="msg msg--bot"><p>Hey! I'm a tiny retrieval model trained on Divyesh's resume and GitHub. Ask me about his projects, skills, experience, research or how to reach him.</p></div>
+          </div>
+          <div class="chat__chips" id="chatChips" aria-label="Suggested questions">
+            <button type="button">What's his current role?</button>
+            <button type="button">Show me RAG projects</button>
+            <button type="button">What's his CGPA?</button>
+            <button type="button">Has he published research?</button>
+            <button type="button">Which databases does he use?</button>
+            <button type="button">How do I contact him?</button>
+          </div>
+          <form class="chat__form" id="chatForm" autocomplete="off">
+            <label class="sr-only" for="chatInput">Ask a question about Divyesh</label>
+            <textarea id="chatInput" name="q" rows="1" maxlength="240" placeholder="Ask about his work…" enterkeyhint="send"></textarea>
+            <button type="submit" class="chat__send" aria-label="Send question"><span aria-hidden="true">↵</span></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="sec contact" id="contact" aria-labelledby="contact-title" data-tab="contact.md">
+      <div class="wrap">
+        <div class="tab" aria-hidden="true"><span class="tab__dot"></span>contact.md<span class="tab__x">×</span><span class="tab__path">~/divyesh/contact</span></div>
+        <p class="eyebrow" data-b="type" data-c="dt">09 — Contact</p>
+        <h2 class="mega" id="contact-title"><span data-t="Let's build">Let's build</span> <span data-t="something">something</span> <span class="mega__accent" data-t="intelligent.">intelligent.</span></h2>
+        <div class="contact__grid">
+          <button class="mail magnetic" id="copyMail" type="button" data-email="divyeshpotawde45@gmail.com" data-hover="copy" data-b="drop" data-c="dv">
+            <span class="mail__k">email · click to copy</span>
+            <span class="mail__v">divyeshpotawde45@gmail.com</span>
+          </button>
+          <ul class="links" role="list" data-b="seq" data-c="dt">
+            <li><a href="mailto:divyeshpotawde45@gmail.com" data-hover="mail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18v11H3z M3.5 7l8.5 6.5L20.5 7"/></svg>Email</a></li>
+            <li><a href="https://www.linkedin.com/in/divyeshpotawde" target="_blank" rel="noopener" data-hover="open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.6V20H4z M5.8 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4z M10 9.5h3.4v1.5c.6-1 1.8-1.8 3.6-1.8 3 0 3.9 1.9 3.9 4.7V20h-3.6v-5.3c0-1.4-.3-2.6-1.8-2.6-1.6 0-2 1.1-2 2.6V20H10z"/></svg>LinkedIn</a></li>
+            <li><a href="https://github.com/DivyeshPotawde" target="_blank" rel="noopener" data-hover="open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.6 9.6 0 0 0-3 18.7c.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.1-.2-4.4-1.1-4.4-4.8 0-1 .4-1.9 1-2.6-.1-.3-.4-1.2.1-2.6 0 0 .8-.3 2.6 1a9 9 0 0 1 4.8 0c1.8-1.3 2.6-1 2.6-1 .5 1.4.2 2.3.1 2.6.6.7 1 1.6 1 2.6 0 3.7-2.3 4.6-4.4 4.8.3.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A9.6 9.6 0 0 0 12 2.5z"/></svg>GitHub</a></li>
+          </ul>
+          <p class="contact__where">Fort, Mumbai, India · <b class="clock" data-clock>--:--</b> IST<br>Open to AI/ML, GenAI, data and Python backend roles.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <p>© <span id="year">2026</span> Divyesh Potawde. Built live by three agents and one human — vanilla JS, zero frameworks.</p>
+      <p class="foot__r"><a href="llms.txt">llms.txt</a><a href="#top" data-hover="top">Back to top ↑</a></p>
+    </div>
+  </footer>
+
+  <!-- ============ Command palette ============ -->
+  <dialog class="palette" id="palette" aria-labelledby="paletteLabel">
+    <form method="dialog" class="palette__box">
+      <label id="paletteLabel" class="sr-only" for="paletteInput">Search commands and sections</label>
+      <div class="palette__search"><span aria-hidden="true">⌘</span><input id="paletteInput" type="text" placeholder="Jump to a section or run a command…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list"><kbd>esc</kbd></div>
+      <ul class="palette__list" id="paletteList" role="listbox" aria-label="Commands"></ul>
+      <p class="palette__foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> run</span><span><kbd>/</kbd> or <kbd>Ctrl K</kbd> to open</span></p>
+    </form>
+  </dialog>
+
+  <!-- ============ HUD + build log ============ -->
+  <div class="hud" id="hud" aria-hidden="true">
+    <svg class="hud__ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="hud__fill" id="hudFill" cx="18" cy="18" r="15" pathLength="100"/></svg>
+    <span class="hud__txt"><b id="hudPct">0%</b> built · <span id="hudSec">#top</span> · loss <b id="hudLoss">2.310</b></span>
+    <button type="button" class="hud__skip" id="hudSkip" tabindex="-1">skip build</button>
+  </div>
+  <div class="blog" id="buildLog" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

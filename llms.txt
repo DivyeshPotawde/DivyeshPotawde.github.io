@@ -1,0 +1,40 @@
+# Divyesh Potawde — AI/ML Engineer
+
+> AI & Data Science graduate (B.E., University of Mumbai, CGPA 8.96/10) from Mumbai, India, building LLM-powered applications, RAG systems, ML models and Python backend APIs.
+
+## Now
+- AI/ML Intern, Gray Matrix Solutions Pvt. Ltd. (Oct 2026 – present): LangChain apps (summarisation, classification, structured extraction, conversational AI), RAG chatbots over YouTube transcripts and PDFs, LoRA fine-tuning with Hugging Face Transformers, FastAPI + Pydantic + MongoDB REST APIs tested with pytest and Postman.
+
+## Previously
+- Machine Learning Training Program, TechData Solutions (Jul–Nov 2025): preprocessing, EDA, ML models, Power BI dashboards.
+- Research & Data Analytics Associate (part-time), Smart Mind Trading (Dec 2020 – Dec 2024): fundamental/technical equity analysis, Excel, Power BI, research reports.
+
+## Skills
+- Generative AI: LangChain (LCEL), LangGraph, RAG, embeddings, chunking, vector stores, retrievers, Gemini, Groq
+- ML & NLP: scikit-learn, Hugging Face Transformers, DistilBERT, LoRA/QLoRA, sentiment analysis, text classification, TF-IDF
+- Backend: FastAPI, Pydantic, REST APIs, JWT auth, RBAC, Docker, Streamlit, pytest, Postman
+- Databases: MongoDB (PyMongo, Atlas Vector Search), MySQL, Oracle SQL, Redis, ChromaDB, FAISS, Neo4j
+- Data analytics: Pandas, NumPy, Matplotlib, EDA, Power BI, Excel
+- Languages: Python, SQL, C (basics)
+
+## Projects
+- [LangGraph Customer Support Agent](https://github.com/DivyeshPotawde/langgraph-customer-support-agent): conditional routing (RAG / web search / direct), grader retry loop, human-in-the-loop approval before SQLite writes.
+- [Document Intelligence RAG](https://github.com/DivyeshPotawde/Document-Intelligence-RAG): PDF Q&A with page citations — FastAPI, MongoDB Atlas Vector Search, Gemini embeddings, Groq.
+- [YouTube Transcript RAG Chatbot](https://github.com/DivyeshPotawde/rag-youtube-chatbot): LangChain, ChromaDB, Streamlit.
+- [LangChain Email Intelligence](https://github.com/DivyeshPotawde/langchain-email-intelligence): LCEL chains, Pydantic structured extraction, Gemini vs Groq.
+- SentimentAI: DistilBERT fine-tuned with LoRA on Yelp reviews, published on Hugging Face.
+- API Rate Limiting System: FastAPI + Redis request throttling.
+- TechFarm Nexus: AI agriculture platform (crop/fertilizer recommendation, plant-disease detection) — ICATM 2024 paper.
+- SQL Library Management System: MySQL, joins, subqueries, constraints.
+
+## Achievements
+- 10 SGPA and 1st rank in college (third-year exams, University of Mumbai)
+- Runner-up, Innovathon 2025 (Data Science track)
+- Co-lead organiser, HackUp 2026 (200+ participants)
+- Research: TechFarm Nexus (ICATM 2024), Swasthya Sathi AI (PaperNova International Journal, 2026)
+- Aavishkar semi-finalist (2023, 2024)
+
+## Contact
+- Email: divyeshpotawde45@gmail.com
+- LinkedIn: https://www.linkedin.com/in/divyeshpotawde
+- GitHub: https://github.com/DivyeshPotawde
