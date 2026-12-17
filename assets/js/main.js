@@ -16,7 +16,7 @@ const fontsReady = (cap) => Promise.race([document.fonts ? document.fonts.ready 
 
 const LINES = [
   ['<span class="hl">divyesh@portfolio</span>:~$ npm run build:live', 0],
-  ['› spawning agents  <b>divyesh · design · code · data</b>', 0.18],
+  ['› spawning cursors  <b>divyesh · agent·code</b>', 0.18],
   ['› loading weights  cgpa=8.96  sgpa=10.0', 0.42],
   ['› mounting neural canvas + embedding space', 0.64],
   ['› compiling scroll timeline (per-frame, reversible)', 0.84],
@@ -32,7 +32,7 @@ async function bootScreen(fast) {
   $('#bootSkip')?.addEventListener('click', onSkip);
   window.addEventListener('keydown', onSkip, { once: true });
   boot.addEventListener('pointerdown', onSkip);
-  const dur = fast ? 450 : 1500;
+  const dur = fast ? 250 : 700;
   const t0 = performance.now();
   let shown = 0;
   await new Promise((resolve) => {
@@ -48,9 +48,9 @@ async function bootScreen(fast) {
     };
     requestAnimationFrame(step);
   });
-  await wait(skip ? 60 : 260);
+  await wait(skip ? 40 : 120);
   boot.classList.add('is-out');
-  setTimeout(() => boot.remove(), 1000);
+  setTimeout(() => boot.remove(), 700);
 }
 
 async function main() {
@@ -84,12 +84,8 @@ async function main() {
   builder.startIntro();
   builder.on('introEnd', () => {
     const say = (id, msg, delay) => setTimeout(() => builder.cursors.get(id)?.active && builder.cursors.get(id).say(msg), delay);
-    if (window.scrollY < window.innerHeight * 0.5 && !builder.skip) {
-      say('dv', 'scroll ↓ to keep building', 0);
-      say('ds', 'pixel-perfect ✓', 500);
-      say('cd', 'tests passing', 900);
-      say('dt', 'loss → 0.021', 1300);
-    }
+    // one quiet hint, not a chorus
+    if (window.scrollY < window.innerHeight * 0.5 && !builder.skip) say('dv', 'scroll ↓ to keep building', 0);
   });
 }
 

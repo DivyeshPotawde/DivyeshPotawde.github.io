@@ -137,7 +137,7 @@ export function initEmbedding(builder) {
     // focus: glide the camera onto the active cluster and zoom in
     fa = glide(fa, focus >= 0 ? 1 : 0, 14);
     if (focus >= 0) for (let d = 0; d < 3; d++) fc[d] = glide(fc[d], centers[focus][d], 14);
-    zoom = glide(zoom, focus >= 0 ? (env.mobile ? 1.45 : 1.75) : 1, 14);
+    zoom = glide(zoom, focus >= 0 ? (env.mobile ? 1.3 : 1.5) : 1, 14);
     if (!dragging) dragX = glide(dragX, 0, 2.5);
 
     // project

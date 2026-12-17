@@ -168,7 +168,7 @@ mark {
   position: fixed; inset: 0; z-index: 120; display: grid; place-items: center;
   background: var(--bg); color: var(--text);
   clip-path: inset(0 0 0 0);
-  transition: clip-path .9s var(--ease-io), visibility 0s linear .9s;
+  transition: clip-path .55s var(--ease-io), visibility 0s linear .55s;
 }
 .js .boot.is-out { clip-path: inset(0 0 100% 0); visibility: hidden; }
 .boot__term {
@@ -235,14 +235,12 @@ mark {
 .cur.is-flip .cur__tag { left: auto; right: 2px; border-radius: 10px 4px 10px 10px; }
 .cur.is-flip .cur__msg { left: auto; right: 2px; border-radius: 14px 4px 14px 14px; transform-origin: 100% 0; }
 .cur.is-flip.is-typing .cur__tag { transform: translate(-2px, 3px); }
-.cur.is-parked:not(.has-msg) .cur__tag { opacity: .72; transform: scale(.9); }
+/* Idle cursors fade away: cursors are only on screen while they're building something */
+.cur.is-parked:not(.has-msg) { opacity: 0; }
 @media (max-width: 699px) {
   .cur__arrow { width: 18px; height: 18px; }
   .cur__tag { left: 14px; top: 15px; font-size: 10px; padding: 2px 6px; }
   .cur__msg { top: 36px; font-size: 11px; }
-  .cur.is-parked { opacity: .55; }
-  /* Small screens: idle cursors collapse to bare arrows so their tags don't sit on body text */
-  .cur.is-parked:not(.has-msg) .cur__tag { opacity: 0; transform: scale(.6); }
 }
 
 .you { position: fixed; left: 0; top: 0; z-index: 85; pointer-events: none; opacity: 0; transition: opacity .25s; will-change: transform; }
@@ -318,11 +316,11 @@ kbd { font: 600 11px/1 var(--mono); padding: 4px 6px; border-radius: 6px; border
 /* ---------- 7. Hero ---------- */
 .hero {
   position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-content: center;
-  padding: calc(var(--nav-h) + 48px) 0 120px; overflow: clip; isolation: isolate;
+  padding: calc(var(--nav-h) + clamp(16px, 5.3vh, 48px)) 0 120px; overflow: clip; isolation: isolate;
 }
 .hero__net { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
 .hero__inner { position: relative; z-index: 2; }
-.intro-done .hero__inner { translate: 0 calc(var(--hp, 0) * -70px); opacity: calc(1 - var(--hp, 0) * .85); }
+.intro-done .hero__inner { translate: 0 calc(var(--hp, 0) * -40px); opacity: calc(1 - var(--hp, 0) * .85); }
 .hero__status {
   display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 10px; border-radius: 99px;
   border: 1px solid var(--line2); background: var(--glass); font: 500 13px var(--mono); color: var(--muted);
@@ -332,7 +330,8 @@ kbd { font: 600 11px/1 var(--mono); padding: 4px 6px; border-radius: 6px; border
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--lime) 70%, transparent); } 80%, 100% { box-shadow: 0 0 0 12px transparent; } }
 .hero__title {
   margin: .18em 0 .14em -.04em;
-  font-size: clamp(3.7rem, 15.2vw, 13rem); line-height: .84; letter-spacing: -.05em;
+  /* capped by height too, so the name + Resume button share the first screen on short laptops */
+  font-size: clamp(3.7rem, min(15.2vw, 23vh), 13rem); line-height: .84; letter-spacing: -.05em;
   font-weight: 800; font-stretch: 100%;
 }
 @supports (text-box: trim-both cap alphabetic) { .hero__title { text-box: trim-both cap alphabetic; } }
@@ -414,6 +413,7 @@ kbd { font: 600 11px/1 var(--mono); padding: 4px 6px; border-radius: 6px; border
 .btn--primary:hover { box-shadow: 2px 2px 0 var(--violet); }
 .btn--ghost { border: 1px solid var(--line2); background: var(--glass); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .btn--ghost:hover { border-color: var(--text); }
+.btn__ico { width: 19px; height: 19px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .magnetic { translate: var(--mx, 0) var(--my, 0); transition: translate .5s var(--ease), background .25s, color .25s, border-color .25s, box-shadow .25s; }
 .magnetic.is-mag { transition: translate .12s linear, background .25s, color .25s, border-color .25s, box-shadow .25s; }
 
@@ -467,12 +467,12 @@ kbd { font: 600 11px/1 var(--mono); padding: 4px 6px; border-radius: 6px; border
   display: inline-block;
   --w: clamp(0, calc((var(--n, 99999) - var(--i)) / 1.5), 1);
   opacity: var(--w);
-  translate: 0 calc((1 - var(--w)) * .45em);
+  translate: 0 calc((1 - var(--w)) * .15em);
 }
 .js .b-seq > * {
   --w: clamp(0, calc(var(--n, 99999) - var(--i)), 1);
   opacity: var(--w);
-  scale: calc(.82 + .18 * var(--w));
+  scale: calc(.94 + .06 * var(--w));
 }
 .js .b-draw > :not(.sel):not(.ghost) { opacity: var(--f, 1); }
 .js .b-draw .sel {
@@ -487,16 +487,12 @@ kbd { font: 600 11px/1 var(--mono); padding: 4px 6px; border-radius: 6px; border
 .js .b-draw .sel i:nth-child(2) { right: -5px; top: -5px; }
 .js .b-draw .sel i:nth-child(3) { left: -5px; bottom: -5px; }
 .js .b-draw .sel i:nth-child(4) { right: -5px; bottom: -5px; }
-.js .b-draw .sel b {
-  position: absolute; right: -2px; bottom: -28px; padding: 2px 7px; border-radius: 5px; white-space: nowrap;
-  background: var(--c, var(--violet)); color: #0b0b10; font: 650 10.5px/1.4 var(--mono);
-}
 .js .b-draw .ghost {
   position: absolute; inset: 0; z-index: 4; pointer-events: none; border-radius: inherit;
   border: 1px dashed var(--line2); opacity: calc((1 - var(--d, 1)) * .9);
 }
 .js .b-draw.is-done .sel, .js .b-draw.is-done .ghost { display: none; }
-.js .b-drop { opacity: clamp(0, var(--k, 1), 1); scale: calc(.55 + .45 * var(--k, 1)); }
+.js .b-drop { opacity: clamp(0, var(--k, 1), 1); scale: calc(.9 + .1 * var(--k, 1)); }
 .js .b-drop.is-pre { pointer-events: none; }
 .js .b-bar { --b: 1; }
 .js .b-chars:not(.is-done) mark { background-size: 0% 100%; }

@@ -5,12 +5,14 @@
 // cursors are scheduled across the tasks and glide between them.
 import { clamp, lerp, damp, ease, hash, env, scroll, clock, onFrame, onMeasure, split, docMax } from './core.js';
 
+// Two cursors keep the page calm. Work tagged for the retired design/data agents
+// (data-c="ds" / "dt") is folded into these two.
 export const CURSORS = [
   { id: 'dv', name: 'Divyesh', color: '#c8ff2e', park: [0.46, 0.86], entry: [-0.08, 0.95] },
-  { id: 'ds', name: 'Agent·Design', color: '#9d8cff', park: [0.9, 0.2], entry: [1.08, 0.04] },
   { id: 'cd', name: 'Agent·Code', color: '#2ee6d6', park: [0.86, 0.8], entry: [1.08, 1.04] },
-  { id: 'dt', name: 'Agent·Data', color: '#ff5fa2', park: [0.56, 0.11], entry: [-0.08, 0.02] },
 ];
+const ALIAS = { ds: 'dv', dt: 'cd' };
+const alias = (id) => ALIAS[id] || id;
 const COLOR = Object.fromEntries(CURSORS.map((c) => [c.id, c.color]));
 const DEFAULT_CURSOR = { type: 'dv', scramble: 'dv', code: 'cd', words: 'cd', draw: 'ds', drop: 'dv', count: 'dt', seq: 'dt', bar: 'dt', custom: 'cd' };
 const VERB = { type: 'typing', scramble: 'decoding', code: 'writing', words: 'streaming', seq: 'placing', draw: 'drawing', drop: 'dropping', count: 'counting', bar: 'filling', custom: 'running' };
@@ -83,7 +85,7 @@ export class TrackSpace extends StickySpace {
 /** Scroll pacing for document tasks: build lengths, delays and row staggers (all in viewport
  *  heights) are multiplied by this, so content finishes building soon after it enters the
  *  screen instead of while you're already reading it. */
-const PACE = 0.5;
+const PACE = 0.4;
 
 function defaultLen(kind, n) {
   switch (kind) {
@@ -111,7 +113,7 @@ export class Task {
   constructor(el, kind, o = {}) {
     this.el = el;
     this.kind = kind;
-    this.cid = o.cursor || el.dataset.c || DEFAULT_CURSOR[kind] || 'dv';
+    this.cid = alias(o.cursor || el.dataset.c || DEFAULT_CURSOR[kind] || 'dv');
     this.at = o.at ?? num(el.dataset.at, 0.92); // start once the element's top is 8% into the viewport
     this.len = o.len ?? num(el.dataset.len, NaN);
     this.delay = o.delay ?? num(el.dataset.delay, 0);
@@ -144,12 +146,11 @@ export class Task {
       this.units.forEach((u, i) => u.style.setProperty('--i', i));
       el.classList.add('b-seq');
     } else if (k === 'draw') {
-      if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+      this.needsPos = true; // positioned host for the overlays, resolved in Builder.fixPositions
       const ghost = document.createElement('span'); ghost.className = 'ghost'; ghost.setAttribute('aria-hidden', 'true');
       const sel = document.createElement('span'); sel.className = 'sel'; sel.setAttribute('aria-hidden', 'true');
-      sel.innerHTML = '<i></i><i></i><i></i><i></i><b></b>';
+      sel.innerHTML = '<i></i><i></i><i></i><i></i>';
       el.append(ghost, sel);
-      this.selLabel = sel.querySelector('b');
       el.classList.add('b-draw');
     } else if (k === 'drop') {
       el.classList.add('b-drop');
@@ -241,7 +242,6 @@ export class Task {
         const d = ease.inOut(clamp(p / 0.55)), f = ease.out(clamp((p - 0.45) / 0.55));
         el.style.setProperty('--d', d.toFixed(4));
         el.style.setProperty('--f', f.toFixed(4));
-        if (p > 0 && p < 1 && this.box && this.selLabel) this.selLabel.textContent = `${Math.round(this.box.w * d)} × ${Math.round(this.box.h * d)}`;
         break;
       }
       case 'drop': {
@@ -422,7 +422,7 @@ export class Builder {
     this.cursors = new Map();
     this.spaces = new Map();
     this.doc = new DocSpace();
-    this.introDur = 3.6;
+    this.introDur = 2.4;
     this.introT = 0;
     this.introSpeed = 1;
     this.mode = 'idle'; // idle → intro → scroll
@@ -438,6 +438,8 @@ export class Builder {
   init() {
     CURSORS.forEach((d, i) => this.cursors.set(d.id, new Cursor(d, this.layer, i)));
     document.querySelectorAll('[data-b]').forEach((el) => this.add(el));
+    this.fixPositions(this.tasks);
+    this.ready = true;
     onMeasure(() => this.measure(), 0);
     onFrame((dt, t) => this.frame(dt, t), 10);
     try { this.skip = sessionStorage.getItem('dp-skip') === '1'; } catch (e) { /* storage blocked */ }
@@ -449,7 +451,17 @@ export class Builder {
     const t = new Task(el, opts.kind || el.dataset.b, opts);
     el._task = t;
     this.tasks.push(t);
+    if (this.ready) this.fixPositions([t]);
     return t;
+  }
+
+  /** Draw overlays need a positioned host. All reads happen before any write, so startup pays
+   *  for one style recalc instead of one per card (each read after a write forced a new one). */
+  fixPositions(tasks) {
+    const hosts = tasks.filter((t) => t.needsPos);
+    const statics = hosts.filter((t) => getComputedStyle(t.el).position === 'static');
+    for (const t of statics) t.el.style.position = 'relative';
+    for (const t of hosts) t.needsPos = false;
   }
   addCustom(def) { const t = new Task(def.el || document.body, 'custom', { ...def, custom: def }); this.tasks.push(t); return t; }
   remove(el) { const i = this.tasks.findIndex((t) => t.el === el); if (i >= 0) this.tasks.splice(i, 1); el._task = null; }
@@ -497,15 +509,14 @@ export class Builder {
   }
 
   cursorFor(id) {
-    if (env.mobile) id = ({ ds: 'dv', dt: 'cd' })[id] || id;
-    return this.cursors.get(id) || this.cursors.get('dv');
+    return this.cursors.get(alias(id)) || this.cursors.get('dv');
   }
 
   assign() {
     for (const c of this.cursors.values()) {
       c.tasks = []; c.introTasks = [];
-      c.active = !env.mobile || c.id === 'dv' || c.id === 'cd';
-      c.el.classList.toggle('is-off', !c.active);
+      c.active = true;
+      c.el.classList.remove('is-off');
     }
     for (const t of this.tasks) {
       if (!t.space) continue;
@@ -542,7 +553,7 @@ export class Builder {
     if (this.mode === 'intro') {
       if (scroll.y > env.vh * 0.35) this.introSpeed = 5;
       this.introT += dt * this.introSpeed;
-      if (this.introT >= this.introDur + 0.7) {
+      if (this.introT >= this.introDur + 0.35) {
         this.mode = 'scroll';
         document.documentElement.classList.add('intro-done');
         this.emit('introEnd');
@@ -588,7 +599,7 @@ export class Builder {
       c.x += tx - kx(T0);
       c.y += ty - ky(T0);
       // ...then glide toward the target: settles ~0.25s after scrolling stops, then snaps.
-      const lam = r.st === 'typing' ? 30 : r.st === 'drag' ? 24 : intro ? 8 : 18;
+      const lam = r.st === 'typing' ? 30 : r.st === 'drag' ? 24 : intro ? 11 : 18;
       c.x = damp(c.x, tx, lam, clock.dt);
       c.y = damp(c.y, ty, lam, clock.dt);
       if (Math.abs(tx - c.x) < 0.5) c.x = tx;

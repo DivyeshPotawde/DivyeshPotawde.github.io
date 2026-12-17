@@ -4,16 +4,17 @@
 
 ![Preview](assets/og.png)
 
-A scroll-driven developer portfolio for an AI/ML engineer. When the page opens, four multiplayer cursors
-(**Divyesh**, **Agent·Design**, **Agent·Code**, **Agent·Data**) build the site in front of you. They draw
-frames, type headings and code, decode text and roll counters. Everything after the hero is scrubbed by your scroll,
-frame by frame, and reverses when you scroll back up.
+A scroll-driven developer portfolio for an AI/ML engineer. When the page opens, two multiplayer cursors
+(**Divyesh** and **Agent·Code**) build the site in front of you. They draw frames, type headings and code and
+roll counters, then fade out when idle. Everything after the hero is scrubbed by your scroll, frame by frame,
+stops the moment you stop, and reverses when you scroll back up. The hero's **Resume** button opens the PDF.
 
 ## Highlights
 
 - **Live-build engine** (`assets/js/build.js`): every `data-b` element is a task whose look is a pure function of
-  progress `p ∈ [0, 1]` (type, code, scramble, words, seq, draw, drop, count). Cursors are scheduled across tasks,
-  stay glued to scrolling content and flip their name tags near screen edges.
+  progress `p ∈ [0, 1]` (type, code, words, seq, draw, drop, count). Cursors are scheduled across tasks,
+  stay glued to scrolling content and flip their name tags near screen edges. One `PACE` constant sets how much
+  scroll each build takes.
 - **Neural-network hero**: a live forward pass on canvas. Your pointer fires neurons, and the name reacts with
   variable-font proximity (`wght`/`wdth` axes of Bricolage Grotesque).
 - **Skills in embedding space**: a 3D point cloud that "trains" from noise into clusters as you scroll. The camera

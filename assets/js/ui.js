@@ -182,7 +182,7 @@ function initMarquee() {
   });
   const measure = () => state.forEach((s) => { s.w = s.row.scrollWidth / 6; });
   onMeasure(measure, 9);
-  const SPEED = 36; // px per second
+  const SPEED = 24; // px per second
   onFrame((dt) => {
     if (scroll.y > env.vh * 2.4) return;
     for (const s of state) {
@@ -232,7 +232,7 @@ function initYou() {
   if (!you) return;
   const label = you.firstElementChild;
   let x = -100, y = -100, lastLabel = 'you';
-  const LABELS = { open: 'open ↗', chat: 'ask ✦', repo: 'view repo', copy: 'copy ⧉', mail: 'say hi', top: 'beam me up' };
+  const LABELS = { open: 'open ↗', chat: 'ask ✦', repo: 'view repo', copy: 'copy ⧉', mail: 'say hi', top: 'beam me up', resume: 'resume pdf ↗' };
   onFrame((dt) => {
     const on = mouse.inside && clock.t - mouse.moved < 4;
     you.classList.toggle('is-on', on);
@@ -264,6 +264,8 @@ function initRulers() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     rx.width = window.innerWidth * dpr; rx.height = 16 * dpr;
     ry.width = 16 * dpr; ry.height = window.innerHeight * dpr;
+    // set once per resize (resizing resets it): assigning ctx.font every frame forces a style recalc
+    cx.font = cy.font = '9px "JetBrains Mono", monospace';
     lastKey = '';
   };
   onMeasure(size, 9);
@@ -281,7 +283,6 @@ function initRulers() {
     // X
     cx.setTransform(dpr, 0, 0, dpr, 0, 0);
     cx.fillStyle = bg; cx.fillRect(0, 0, W, 16);
-    cx.font = '9px "JetBrains Mono", monospace';
     for (let x = 0; x < W; x += 10) {
       const major = x % 100 === 0;
       cx.fillStyle = ink + (major ? '.45)' : '.18)');
@@ -292,7 +293,6 @@ function initRulers() {
     // Y (document coordinates)
     cy.setTransform(dpr, 0, 0, dpr, 0, 0);
     cy.fillStyle = bg; cy.fillRect(0, 0, 16, H);
-    cy.font = '9px "JetBrains Mono", monospace';
     const start = Math.floor(y0 / 10) * 10;
     for (let v = start; v < y0 + H; v += 10) {
       const yy = v - y0;
@@ -321,9 +321,11 @@ function initHud(builder) {
     label();
     skipBtn.addEventListener('click', () => { if (builder.skip) builder.replay(); else builder.setSkip(true); label(); });
   }
-  let last = '', lastLog = '', logTick = 0;
+  let last = '', lastLog = '', logTick = 0, maxY = 1;
+  // page height is read on measure, not per frame (reading it per frame forced a layout each frame)
+  onMeasure(() => { maxY = docMax(); }, 99);
   onFrame((dt) => {
-    const p = clamp(scroll.y / docMax());
+    const p = clamp(scroll.y / maxY);
     root.style.setProperty('--sp', p.toFixed(4));
     let sec = 'top';
     for (const [id, top] of tops) if (scroll.y + env.vh * 0.4 >= top) sec = id;
@@ -355,5 +357,5 @@ function initHud(builder) {
 /* ---------------- Console hello ---------------- */
 function consoleHello() {
   const s = 'font: 600 12px/1.6 monospace; color: #c8ff2e; background: #07070b; padding: 6px 10px; border-radius: 6px;';
-  console.log('%cdp/ — hand-built with vanilla JS, a scroll-scrubbed build engine and four cursors.\nPress "/" for the command palette. Hiring? divyeshpotawde45@gmail.com', s);
+  console.log('%cdp/ — hand-built with vanilla JS, a scroll-scrubbed build engine and two cursors.\nPress "/" for the command palette. Hiring? divyeshpotawde45@gmail.com', s);
 }

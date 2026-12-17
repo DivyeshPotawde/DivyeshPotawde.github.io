@@ -3,6 +3,8 @@
 // streamed answers, cited sources and CSS Custom Highlight API term highlighting.
 import { env, esc, $, $$ } from './core.js';
 
+const RESUME_URL = 'https://drive.google.com/file/d/1TM0UyiE7KHj-lM_VbQDxD5SFLcdRvyt5/view';
+
 const KB = [
   { id: 'summary', title: 'Summary', tags: 'about who profile overview introduction background engineer', text: 'Divyesh Potawde is an AI & Data Science graduate (B.E., University of Mumbai, CGPA 8.96/10) based in Fort, Mumbai. He builds LLM-powered applications, RAG systems, ML models and Python backend APIs with LangChain, LangGraph, Hugging Face and FastAPI.' },
   { id: 'role-now', title: 'Current role', tags: 'current job role intern internship work working company employer gray matrix present position', text: 'He is currently an AI/ML Intern at Gray Matrix Solutions Pvt. Ltd. (Oct 2026 – present), building LangChain apps for summarisation, classification, structured extraction and conversational AI, RAG chatbots over YouTube transcripts and PDFs, LoRA fine-tuning with Hugging Face Transformers, and FastAPI + MongoDB REST APIs tested with pytest and Postman.' },
@@ -32,6 +34,7 @@ const KB = [
   { id: 'certs', title: 'Certifications', tags: 'certifications certificates certified courses infosys springboard deep learning python full stack neo4j ethical hacker cseh anudip', text: 'Certifications: Deep Learning for Developers (Infosys Springboard), Python Full Stack, Neo4j Certified Professional (Graph Database Fundamentals), Certified Ethical Hacker (CSEH + PRO), and Data Analytics & Visualization (Anudip Foundation, grade A1).' },
   { id: 'soft', title: 'Soft skills', tags: 'soft skills communication leadership teamwork team problem solving critical thinking adaptability learning', text: 'Soft skills: effective communication, leadership and team collaboration, problem-solving and critical thinking, analytical thinking, decision-making, adaptability and research & learning agility.' },
   { id: 'contact', title: 'Contact', tags: 'contact email mail reach hire linkedin github connect message touch location mumbai where', text: 'Reach Divyesh at divyeshpotawde45@gmail.com, on LinkedIn (linkedin.com/in/divyeshpotawde) or GitHub (github.com/DivyeshPotawde). He is based in Fort, Mumbai, India.' },
+  { id: 'resume', title: 'Resume', tags: 'resume cv pdf download view document file copy full printable', text: 'His full resume is a PDF on Google Drive. Open it with the Resume button at the top of this site, or with the link below.' },
   { id: 'open', title: 'Availability', tags: 'available availability hire hiring open roles opportunities job looking relocate full-time freelance', text: 'He is open to AI/ML, GenAI, data and Python backend opportunities. The fastest way to start a conversation is email: divyeshpotawde45@gmail.com.' },
   { id: 'site', title: 'This website', tags: 'website site portfolio built how made cursors framework bm25 this', text: 'This portfolio is hand-written in vanilla HTML, CSS and JavaScript with no frameworks: a scroll-scrubbed build engine drives the multiplayer cursors, and this chat is a BM25 retriever running entirely in your browser.' },
 ];
@@ -162,6 +165,11 @@ export function initChat() {
     if (d.id === 'contact' || d.id === 'open') {
       const a = document.createElement('a');
       a.href = 'mailto:divyeshpotawde45@gmail.com'; a.textContent = 'Email him ↗';
+      p.append(' ', a);
+    }
+    if (d.id === 'resume') {
+      const a = document.createElement('a');
+      a.href = RESUME_URL; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open resume (PDF) ↗';
       p.append(' ', a);
     }
   };

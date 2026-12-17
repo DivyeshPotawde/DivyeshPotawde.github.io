@@ -1,8 +1,7 @@
 // hero.js — variable-font proximity on the name, rotating role word, hero scroll-out, IST clock.
-import { clamp, damp, ease, hash, env, scroll, mouse, onFrame, onMeasure, $, $$ } from './core.js';
+import { clamp, damp, ease, env, scroll, mouse, onFrame, onMeasure, $, $$ } from './core.js';
 
 const WORDS = ['LLM apps', 'RAG pipelines', 'LangGraph agents', 'FastAPI backends', 'NLP models', 'data products'];
-const GLYPHS = '01<>/{}#$%&*+=?λΣ';
 
 export function initHero(builder) {
   const hero = $('#top');
@@ -16,7 +15,7 @@ export function initHero(builder) {
     if (Math.abs(hp - lastHp) > 0.002) { lastHp = hp; hero.style.setProperty('--hp', hp.toFixed(3)); }
   }, 20);
 
-  /* ---- rotating word with a scramble transition ---- */
+  /* ---- rotating word: a calm left-to-right letter swap every 4.5s ---- */
   const rot = $('#rotator');
   if (rot) {
     let idx = 0, from = WORDS[0], to = WORDS[0], t0 = 0, animating = false;
@@ -25,25 +24,20 @@ export function initHero(builder) {
       idx = (idx + 1) % WORDS.length;
       from = rot.textContent; to = WORDS[idx]; t0 = performance.now(); animating = true;
     };
-    const start = () => { if (!env.reduced) setInterval(tick, 2600); };
+    const start = () => { if (!env.reduced) setInterval(tick, 4500); };
     if (builder) builder.on('introEnd', start); else start();
     onFrame(() => {
       if (!animating) return;
-      const p = clamp((performance.now() - t0) / 620);
+      const p = clamp((performance.now() - t0) / 420);
       const len = Math.round(from.length + (to.length - from.length) * ease.out(p));
       let out = '';
-      for (let i = 0; i < len; i++) {
-        const settle = i / Math.max(1, len) * 0.7 + 0.3;
-        if (p >= settle) out += to[i] ?? '';
-        else if (p > settle - 0.35) out += GLYPHS[(hash(i * 3.1 + Math.floor(p * 30)) * GLYPHS.length) | 0];
-        else out += from[i] ?? ' ';
-      }
+      for (let i = 0; i < len; i++) out += (p >= i / Math.max(1, len) ? to[i] : from[i]) ?? ' ';
       rot.textContent = out;
       if (p >= 1) { rot.textContent = to; animating = false; }
     }, 21);
   }
 
-  /* ---- variable-font proximity: letters deflate (wght/wdth) near the pointer ---- */
+  /* ---- variable-font proximity: letters soften (wght/wdth) near the pointer, gently ---- */
   const lines = $$('.hero__line', hero);
   let chars = [];
   let centers = [];
@@ -73,8 +67,8 @@ export function initHero(builder) {
       if (Math.abs(v - state[i]) < 0.002 && Math.abs(v - target) < 0.002) continue;
       state[i] = v;
       const c = chars[i];
-      const wght = Math.round(800 - v * 560);
-      const wdth = Math.round(100 - v * 25);
+      const wght = Math.round(800 - v * 280);
+      const wdth = Math.round(100 - v * 12);
       c.style.fontVariationSettings = `"wght" ${wght}, "wdth" ${wdth}`;
       c.classList.toggle('is-hot', v > 0.45);
     }

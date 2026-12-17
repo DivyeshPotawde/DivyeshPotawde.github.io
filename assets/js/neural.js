@@ -9,6 +9,7 @@ export function initNeural(canvas) {
   const r = rng(7);
   let W = 0, H = 0, dpr = 1;
   let nodes = [], edges = [], pulses = [];
+  let labels = []; // per layer: { text, w, idx: node indices }
   let colors = {};
   let spawnAcc = 0;
 
@@ -49,6 +50,14 @@ export function initNeural(canvas) {
       }
     }
     pulses = [];
+    // Font + label widths once per build (resizing the canvas resets ctx state). Setting
+    // ctx.font and measuring text every frame forced a style recalc on each hero frame.
+    ctx.font = '500 10.5px "JetBrains Mono", monospace';
+    const last = layers.length - 1;
+    labels = layers.map((_, li) => {
+      const text = li === 0 ? 'input' : li === last ? 'output' : `h${li}`;
+      return { text, w: ctx.measureText(text).width, idx: nodes.flatMap((n, i) => (n.li === li ? [i] : [])) };
+    });
   };
 
   const fire = (ni, strength = 1, maxK = 2) => {
@@ -62,7 +71,8 @@ export function initNeural(canvas) {
   };
 
   readColors();
-  build();
+  // first build happens in the first measure pass (after fonts), not during startup:
+  // reading the canvas size here forced an early full-page layout before the boot screen
   onMeasure(build, 8);
   document.addEventListener('themechange', readColors);
 
@@ -71,11 +81,11 @@ export function initNeural(canvas) {
     const hp = clamp(scroll.y / (env.vh * 0.9));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    const shiftY = -hp * 90;
+    const shiftY = -hp * 50;
     const mx = mouse.inside ? mouse.sx : -1e4;
     const my = mouse.inside ? mouse.sy : -1e4;
-    const parX = mouse.inside ? (mouse.sx / env.vw - 0.5) * -18 : 0;
-    const parY = mouse.inside ? (mouse.sy / env.vh - 0.5) * -12 : 0;
+    const parX = mouse.inside ? (mouse.sx / env.vw - 0.5) * -10 : 0;
+    const parY = mouse.inside ? (mouse.sy / env.vh - 0.5) * -6 : 0;
     const alpha = (1 - hp * 0.85) * (env.mobile ? 0.55 : 1);
     if (alpha <= 0.01) return;
 
@@ -91,7 +101,7 @@ export function initNeural(canvas) {
     }
 
     // ambient forward pass from the input layer (a few signals at a time, not a storm)
-    spawnAcc += dt * (env.mobile ? 1 : 1.6);
+    spawnAcc += dt * (env.mobile ? 0.6 : 1);
     while (spawnAcc > 1) { spawnAcc -= 1; const inputs = nodes.filter((n) => n.li === 0); fire(nodes.indexOf(inputs[(Math.random() * inputs.length) | 0])); }
 
     // edges
@@ -149,18 +159,14 @@ export function initNeural(canvas) {
       ctx.globalAlpha = 1;
     }
 
-    // layer labels
+    // layer labels (font and widths cached in build)
     if (!env.mobile) {
-      ctx.font = '500 10.5px "JetBrains Mono", monospace';
       ctx.fillStyle = colors.light ? `rgba(18,18,24,${0.45 * alpha})` : `rgba(236,235,245,${0.4 * alpha})`;
-      const seen = new Set();
-      for (const n of nodes) {
-        if (seen.has(n.li)) continue;
-        seen.add(n.li);
-        const label = n.li === 0 ? 'input' : n.li === Math.max(...nodes.map((q) => q.li)) ? 'output' : `h${n.li}`;
-        const col = nodes.filter((q) => q.li === n.li);
-        const yb = Math.max(...col.map((q) => q.y));
-        ctx.fillText(label, n.x - ctx.measureText(label).width / 2, yb + 24);
+      for (const L of labels) {
+        if (!L.idx.length) continue;
+        let yb = -Infinity;
+        for (const i of L.idx) if (nodes[i].y > yb) yb = nodes[i].y;
+        ctx.fillText(L.text, nodes[L.idx[0]].x - L.w / 2, yb + 24);
       }
     }
   }, 30);
