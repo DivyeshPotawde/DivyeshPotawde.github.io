@@ -69,7 +69,7 @@ export class TrackSpace extends StickySpace {
     this.ryo = rr.top - this._sr.top;
     this._rr = rr;
   }
-  tx(s) { return clamp(s.ry - (this.N - this.S), 0, this.dist); }
+  tx(s) { return clamp(s.y - (this.N - this.S), 0, this.dist); }
   local(r) { const q = this._rr; return { x: r.left - q.left, y: r.top - q.top, w: r.width, h: r.height }; }
   vp(x, y, s) { return [this.L + this.rx + x - this.tx(s), this.top(s.y) + this.ryo + y]; }
   when(lx, ly, f) {
@@ -80,6 +80,11 @@ export class TrackSpace extends StickySpace {
 }
 
 /* ---------------- Tasks ---------------- */
+/** Scroll pacing for document tasks: build lengths, delays and row staggers (all in viewport
+ *  heights) are multiplied by this, so content finishes building soon after it enters the
+ *  screen instead of while you're already reading it. */
+const PACE = 0.5;
+
 function defaultLen(kind, n) {
   switch (kind) {
     case 'type': return clamp(n * 0.0075, 0.14, 0.4);
@@ -107,7 +112,7 @@ export class Task {
     this.el = el;
     this.kind = kind;
     this.cid = o.cursor || el.dataset.c || DEFAULT_CURSOR[kind] || 'dv';
-    this.at = o.at ?? num(el.dataset.at, 0.88);
+    this.at = o.at ?? num(el.dataset.at, 0.92); // start once the element's top is 8% into the viewport
     this.len = o.len ?? num(el.dataset.len, NaN);
     this.delay = o.delay ?? num(el.dataset.delay, 0);
     this.intro = o.intro || pair(el.dataset.intro);
@@ -206,8 +211,8 @@ export class Task {
     const sp = this.space, vh = env.vh;
     if (this.kind === 'custom' && this.custom.timing) { const [a, b] = this.custom.timing(); this.start = a; this.end = Math.max(a + 1, b); return; }
     if (this.pp && sp.at) { this.start = sp.at(this.pp[0]); this.end = Math.max(this.start + 1, sp.at(this.pp[1])); return; }
-    const lenPx = (Number.isFinite(this.len) ? this.len : defaultLen(this.kind, this.n)) * vh;
-    let s = sp.when(this.box.x, this.box.y, this.at) + this.delay * vh;
+    const lenPx = (Number.isFinite(this.len) ? this.len : defaultLen(this.kind, this.n)) * vh * PACE;
+    let s = sp.when(this.box.x, this.box.y, this.at) + this.delay * vh * PACE;
     let e = s + lenPx;
     const max = docMax() - 2;
     if (e > max) { e = max; s = Math.min(s, e - Math.min(lenPx, 0.12 * vh)); }
@@ -240,7 +245,8 @@ export class Task {
         break;
       }
       case 'drop': {
-        const k = p < 0.42 ? 0 : ease.outBack(clamp((p - 0.42) / 0.58));
+        // plain ease-out: no overshoot "bounce" while scrubbing
+        const k = p < 0.42 ? 0 : ease.out(clamp((p - 0.42) / 0.58));
         el.style.setProperty('--k', k.toFixed(4));
         break;
       }
@@ -354,10 +360,10 @@ class Cursor {
     this.el.classList.add('has-msg');
     this.msgTimer = setTimeout(() => this.el.classList.remove('has-msg'), ms);
   }
-  park(t) {
+  /** Idle spot: fixed, so parked cursors stay perfectly still. */
+  park() {
     const [px, py] = this.def.park;
-    const s = this.index * 1.7;
-    return { sp: VIEW, lx: px * env.vw + Math.sin(t * 0.7 + s) * 7, ly: py * env.vh + Math.cos(t * 0.9 + s) * 6 };
+    return { sp: VIEW, lx: px * env.vw, ly: py * env.vh };
   }
   entry() { return { sp: VIEW, lx: this.def.entry[0] * env.vw, ly: this.def.entry[1] * env.vh }; }
   render() {
@@ -483,7 +489,7 @@ export class Builder {
       list.sort((a, b) => a.box.x - b.box.x);
       const max = docMax() - 2;
       list.forEach((t, i) => {
-        const off = i * 0.07 * env.vh;
+        const off = i * 0.07 * PACE * env.vh;
         t.start += off; t.end = Math.min(max, t.end + off);
         if (t.start >= t.end) t.start = t.end - 1;
       });
@@ -543,8 +549,8 @@ export class Builder {
       }
     }
 
-    // ---- progress for every task ----
-    const v = scroll.sy;
+    // ---- progress for every task (native scroll: building stops the instant scrolling does) ----
+    const v = scroll.y;
     let done = 0, total = 0;
     for (let i = 0; i < this.tasks.length; i++) {
       const task = this.tasks[i];
@@ -561,7 +567,7 @@ export class Builder {
     // ---- cursors ----
     if (this.skip || this.mode === 'idle') return;
     const s = scroll;
-    const sPrev = { y: s.py, sy: s.psy, ry: s.pry };
+    const sPrev = { y: s.py };
     const vw = env.vw, vh = env.vh;
     const running = [];
     for (const c of this.cursors.values()) {
@@ -573,15 +579,20 @@ export class Builder {
         r = resolve(c.tasks, v, { approach: 0.26 * vh, leave: 0.22 * vh, longGap: 0.5 * vh, home: c.park(t), from: c.park(t) });
       }
       const T = evalTarget(r, s), T0 = evalTarget(r, sPrev);
-      // Carry the cursor with its anchor's motion (keeps it glued to scrolling content)...
-      c.x += T[0] - T0[0];
-      c.y += T[1] - T0[1];
-      // ...then glide toward the target.
-      const tx = this.mode === 'intro' ? T[0] : clamp(T[0], 6, vw - 30);
-      const ty = this.mode === 'intro' ? T[1] : clamp(T[1], 6, vh - 24);
-      const lam = r.st === 'typing' ? 24 : r.st === 'drag' ? 18 : 8;
+      const intro = this.mode === 'intro';
+      const kx = (q) => (intro ? q[0] : clamp(q[0], 6, vw - 30));
+      const ky = (q) => (intro ? q[1] : clamp(q[1], 6, vh - 24));
+      const tx = kx(T), ty = ky(T);
+      // Carry the cursor with its anchor's on-screen motion (glued to scrolling content, but
+      // never dragged past the screen edge and back when the anchor is off-screen)...
+      c.x += tx - kx(T0);
+      c.y += ty - ky(T0);
+      // ...then glide toward the target: settles ~0.25s after scrolling stops, then snaps.
+      const lam = r.st === 'typing' ? 30 : r.st === 'drag' ? 24 : intro ? 8 : 18;
       c.x = damp(c.x, tx, lam, clock.dt);
       c.y = damp(c.y, ty, lam, clock.dt);
+      if (Math.abs(tx - c.x) < 0.5) c.x = tx;
+      if (Math.abs(ty - c.y) < 0.5) c.y = ty;
       c.setState(r.st || '', r.caretH || 16);
       c.setParked(!!r.parked);
       c.render();

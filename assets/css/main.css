@@ -119,7 +119,7 @@ mark {
   color: inherit;
   background: linear-gradient(transparent 58%, color-mix(in srgb, var(--lime) 70%, transparent) 58% 92%, transparent 92%) no-repeat 0 0 / 100% 100%;
   padding: 0 .06em;
-  transition: background-size .9s var(--ease) .1s;
+  transition: background-size .4s var(--ease);
 }
 [data-theme="light"] mark { background-image: linear-gradient(transparent 56%, color-mix(in srgb, var(--lime) 90%, transparent) 56% 94%, transparent 94%); }
 
@@ -139,9 +139,9 @@ mark {
   mask-image: radial-gradient(ellipse 85% 70% at 50% 40%, #000 30%, transparent 100%);
 }
 .bgfx__glow { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; filter: none; opacity: 1; }
-.bgfx__glow--a { left: -20vmax; top: -25vmax; background: radial-gradient(closest-side, var(--glow-a), transparent); animation: drift 26s ease-in-out infinite alternate; }
-.bgfx__glow--b { right: -25vmax; bottom: -30vmax; background: radial-gradient(closest-side, var(--glow-b), transparent); animation: drift 32s ease-in-out infinite alternate-reverse; }
-@keyframes drift { to { transform: translate3d(12vmax, 8vmax, 0) scale(1.1); } }
+/* Static ambient glows: the background never moves on its own */
+.bgfx__glow--a { left: -20vmax; top: -25vmax; background: radial-gradient(closest-side, var(--glow-a), transparent); }
+.bgfx__glow--b { right: -25vmax; bottom: -30vmax; background: radial-gradient(closest-side, var(--glow-b), transparent); }
 
 .grain {
   position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .055;

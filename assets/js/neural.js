@@ -51,10 +51,10 @@ export function initNeural(canvas) {
     pulses = [];
   };
 
-  const fire = (ni, strength = 1) => {
+  const fire = (ni, strength = 1, maxK = 2) => {
     const n = nodes[ni];
     if (!n || !n.out.length) return;
-    const k = 1 + ((r() * 2) | 0);
+    const k = 1 + ((r() * maxK) | 0);
     for (let i = 0; i < k; i++) {
       const ei = n.out[(r() * n.out.length) | 0];
       pulses.push({ e: ei, t: 0, sp: 0.7 + r() * 0.9, s: strength, c: r() < 0.55 ? 'lime' : r() < 0.6 ? 'violet' : 'cyan' });
@@ -79,19 +79,19 @@ export function initNeural(canvas) {
     const alpha = (1 - hp * 0.85) * (env.mobile ? 0.55 : 1);
     if (alpha <= 0.01) return;
 
-    // node motion + pointer activation
+    // node motion (a faint 2px breathing drift) + pointer activation
     for (let i = 0; i < nodes.length; i++) {
       const n = nodes[i];
-      n.x = n.bx + Math.sin(t * 0.6 + n.ph) * 6 + parX * (0.4 + n.li * 0.2);
-      n.y = n.by + Math.cos(t * 0.5 + n.ph * 1.3) * 7 + shiftY + parY * (0.4 + n.li * 0.2);
+      n.x = n.bx + Math.sin(t * 0.4 + n.ph) * 2 + parX * (0.4 + n.li * 0.2);
+      n.y = n.by + Math.cos(t * 0.35 + n.ph * 1.3) * 2 + shiftY + parY * (0.4 + n.li * 0.2);
       const d = Math.hypot(mx - n.x, my - n.y);
       const near = clamp(1 - d / 150);
       n.a = Math.max(damp(n.a, 0, 2.2, dt), near);
       if (near > 0.6 && Math.random() < dt * 6) fire(i, 1.4);
     }
 
-    // ambient forward pass from the input layer
-    spawnAcc += dt * (env.mobile ? 2.2 : 4);
+    // ambient forward pass from the input layer (a few signals at a time, not a storm)
+    spawnAcc += dt * (env.mobile ? 1 : 1.6);
     while (spawnAcc > 1) { spawnAcc -= 1; const inputs = nodes.filter((n) => n.li === 0); fire(nodes.indexOf(inputs[(Math.random() * inputs.length) | 0])); }
 
     // edges
@@ -115,7 +115,9 @@ export function initNeural(canvas) {
       if (p.t >= 1) {
         pulses.splice(i, 1);
         nodes[e.b].a = Math.min(1, nodes[e.b].a + 0.5);
-        if (Math.random() < 0.75) fire(e.b, p.s * 0.9);
+        // single-branch, 70% hand-off: each signal walks ~3 layers then fades out
+        // (the old 1-2 branches at 75% grew without bound until the cap)
+        if (Math.random() < 0.7) fire(e.b, p.s * 0.9, 1);
         continue;
       }
       const a = nodes[e.a], b = nodes[e.b];
@@ -127,7 +129,7 @@ export function initNeural(canvas) {
       ctx.beginPath(); ctx.arc(x, y, 7 * p.s, 0, Math.PI * 2); ctx.fill();
       ctx.globalAlpha = 1;
     }
-    if (pulses.length > 260) pulses.splice(0, pulses.length - 260);
+    if (pulses.length > 120) pulses.splice(0, pulses.length - 120);
 
     // neurons
     for (let i = 0; i < nodes.length; i++) {

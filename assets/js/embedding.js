@@ -102,9 +102,9 @@ export function initEmbedding(builder) {
 
   let rotY = 0.4, rotX = 0.32, zoom = 1, focus = -1, lastFocus = -2, lastHud = '', fa = 0;
   const fc = [0, 0, 0];
-  onFrame((dt, t) => {
+  onFrame((dt) => {
     if (!vis.on) return;
-    const y = scroll.sy;
+    const y = scroll.y;
     const prog = space.progress(y);
     const train = ease.inOut(clamp((prog + 0.06) / 0.36));
 
@@ -119,8 +119,8 @@ export function initEmbedding(builder) {
       lastFocus = focus;
     }
 
-    // camera
-    let targetRot = t * 0.12 + prog * 2.4 + dragX;
+    // camera: rotation comes from scroll (and drag) only, so the scene rests when you stop
+    let targetRot = prog * 2.4 + dragX;
     if (focus >= 0 && !dragging) {
       const c = centers[focus];
       const want = Math.atan2(c[0], c[2]);
@@ -129,13 +129,16 @@ export function initEmbedding(builder) {
       let a = -want; while (a - base > Math.PI) a -= Math.PI * 2; while (a - base < -Math.PI) a += Math.PI * 2;
       targetRot = a + dragX * 0.2;
     }
-    rotY = damp(rotY, targetRot, focus >= 0 ? 3 : 6, dt);
-    rotX = damp(rotX, 0.3 + dragY, 4, dt);
+    // Short glides (~0.3s) that snap once the remaining error is sub-pixel, so the scene
+    // comes to a complete rest instead of creeping for seconds.
+    const glide = (v, to, lam, eps = 0.0015) => { const n = damp(v, to, lam, dt); return Math.abs(to - n) < eps ? to : n; };
+    rotY = glide(rotY, targetRot, 14);
+    rotX = glide(rotX, 0.3 + dragY, 12);
     // focus: glide the camera onto the active cluster and zoom in
-    fa = damp(fa, focus >= 0 ? 1 : 0, 3, dt);
-    if (focus >= 0) for (let d = 0; d < 3; d++) fc[d] = damp(fc[d], centers[focus][d], 4, dt);
-    zoom = damp(zoom, focus >= 0 ? (env.mobile ? 1.45 : 1.75) : 1, 3, dt);
-    if (!dragging) dragX = damp(dragX, 0, 0.6, dt);
+    fa = glide(fa, focus >= 0 ? 1 : 0, 14);
+    if (focus >= 0) for (let d = 0; d < 3; d++) fc[d] = glide(fc[d], centers[focus][d], 14);
+    zoom = glide(zoom, focus >= 0 ? (env.mobile ? 1.45 : 1.75) : 1, 14);
+    if (!dragging) dragX = glide(dragX, 0, 2.5);
 
     // project
     const cyR = Math.cos(rotY), syR = Math.sin(rotY), cxR = Math.cos(rotX), sxR = Math.sin(rotX);
@@ -149,8 +152,9 @@ export function initEmbedding(builder) {
     };
     for (let i = 0; i < pts.length; i++) {
       const p = pts[i];
-      const jitter = (1 - train) * 0.25;
-      for (let d = 0; d < 3; d++) p.p[d] = lerp(p.s[d], p.f[d], train) + Math.sin(t * 1.7 + i * 1.3 + d) * jitter;
+      // pre-training noise is keyed to scroll progress, not the clock: it only moves while you scroll
+      const jitter = (1 - train) * 0.08;
+      for (let d = 0; d < 3; d++) p.p[d] = lerp(p.s[d], p.f[d], train) + Math.sin(prog * 60 + i * 1.3 + d) * jitter;
       const q = proj(p.p[0], p.p[1], p.p[2]);
       p.sx = q[0]; p.sy = q[1]; p.sz = q[2]; p.k = q[3];
     }

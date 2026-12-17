@@ -71,7 +71,7 @@ export function initLoss() {
 
   let last = -1;
   onFrame(() => {
-    const y = scroll.sy;
+    const y = scroll.y;
     const anchor = y + env.vh * 0.6;
     let fi = 0;
     if (env.vw < 900) {

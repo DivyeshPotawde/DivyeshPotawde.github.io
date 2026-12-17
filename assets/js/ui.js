@@ -68,7 +68,7 @@ function initNav() {
   const sections = links.map((a) => $(a.getAttribute('href'))).filter(Boolean);
   let tops = [];
   onMeasure(() => { tops = sections.map((s) => s.getBoundingClientRect().top + window.scrollY); }, 9);
-  let active = -1, hidden = false, lastY = 0;
+  let active = -1, hidden = false, lastY = 0, travel = 0;
   const movePill = (a) => {
     if (!pill) return;
     if (!a) { pill.style.opacity = 0; return; }
@@ -79,11 +79,14 @@ function initNav() {
   };
   onFrame(() => {
     const y = scroll.y;
-    // hide on scroll down, show on scroll up
-    if (Math.abs(y - lastY) > 6) {
-      const h = y > lastY && y > 480 && !document.querySelector('dialog[open]');
+    // hide on scroll down, show on scroll up, but only after a deliberate distance in one
+    // direction (90px down / 50px up) so small wheel or trackpad wobbles don't flicker it
+    const dy = y - lastY;
+    lastY = y;
+    if (dy) {
+      travel = Math.sign(dy) === Math.sign(travel) ? travel + dy : dy;
+      const h = y > 480 && !document.querySelector('dialog[open]') && (travel > 90 ? true : travel < -50 ? false : hidden);
       if (h !== hidden) { hidden = h; nav.classList.toggle('is-hidden', h); }
-      lastY = y;
     }
     let idx = -1;
     for (let i = 0; i < tops.length; i++) if (y + env.vh * 0.4 >= tops[i]) idx = i;
@@ -168,7 +171,7 @@ async function copyEmail() {
 }
 function initCopy() { $('#copyMail')?.addEventListener('click', copyEmail); }
 
-/* ---------------- Tape marquee (velocity-reactive) ---------------- */
+/* ---------------- Tape marquee (slow, constant drift; ignores scroll speed) ---------------- */
 function initMarquee() {
   const rows = $$('[data-marquee]');
   if (!rows.length) return;
@@ -179,16 +182,13 @@ function initMarquee() {
   });
   const measure = () => state.forEach((s) => { s.w = s.row.scrollWidth / 6; });
   onMeasure(measure, 9);
-  let skew = 0;
+  const SPEED = 36; // px per second
   onFrame((dt) => {
     if (scroll.y > env.vh * 2.4) return;
-    const v = clamp(scroll.vel / 3000, -1.5, 1.5);
-    skew = damp(skew, v * 8, 6, dt);
     for (const s of state) {
       if (!s.w) continue;
-      s.x -= (60 + Math.abs(v) * 520) * dt * s.dir * (v < -0.05 ? -1 : 1);
-      s.x = ((s.x % s.w) + s.w) % s.w;
-      s.row.style.transform = `translate3d(${(-s.x).toFixed(1)}px,0,0) skewX(${(-skew * s.dir).toFixed(2)}deg)`;
+      s.x = (((s.x - SPEED * dt * s.dir) % s.w) + s.w) % s.w;
+      s.row.style.transform = `translate3d(${(-s.x).toFixed(1)}px,0,0)`;
     }
   }, 41);
 }

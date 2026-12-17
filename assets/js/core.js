@@ -45,8 +45,9 @@ export const cssVar = (name, el = root) => getComputedStyle(el).getPropertyValue
 export const docMax = () => Math.max(1, root.scrollHeight - env.vh);
 
 /* ---------------- Shared state ---------------- */
-// y = native scroll, sy = smoothed (progress/scrubbing), ry = lightly smoothed (spatial motion)
-export const scroll = { y: 0, sy: 0, ry: 0, py: 0, psy: 0, pry: 0, vel: 0, dir: 1 };
+// Everything scroll-linked reads the native position (y; py = previous frame), never a
+// smoothed copy, so the page stops moving the moment scrolling stops.
+export const scroll = { y: 0, py: 0, dir: 1 };
 export const mouse = { x: -1e4, y: -1e4, sx: -1e4, sy: -1e4, inside: false, moved: 0, el: null };
 export const clock = { t: 0, dt: 1 / 60 };
 
@@ -67,12 +68,9 @@ function frame(now) {
   clock.dt = dt;
   clock.t += dt;
 
-  scroll.py = scroll.y; scroll.psy = scroll.sy; scroll.pry = scroll.ry;
+  scroll.py = scroll.y;
   const y = window.scrollY;
   scroll.y = y;
-  scroll.sy = Math.abs(y - scroll.sy) < 0.1 ? y : damp(scroll.sy, y, 8.5, dt);
-  scroll.ry = Math.abs(y - scroll.ry) < 0.1 ? y : damp(scroll.ry, y, 15, dt);
-  scroll.vel = damp(scroll.vel, (y - scroll.py) / dt, 7, dt);
   if (y !== scroll.py) scroll.dir = y > scroll.py ? 1 : -1;
 
   mouse.sx = mouse.sx < -9e3 ? mouse.x : damp(mouse.sx, mouse.x, 14, dt);
@@ -87,7 +85,7 @@ export function startLoop() {
   if (running) return;
   running = true;
   const y = window.scrollY;
-  Object.assign(scroll, { y, sy: y, ry: y, py: y, psy: y, pry: y });
+  Object.assign(scroll, { y, py: y });
   requestAnimationFrame((t) => { last = t; frame(t); });
 }
 

@@ -300,7 +300,7 @@ export function initPipeline(builder) {
   let curCaretH = 16;
 
   onFrame(() => {
-    const p = space.progress(scroll.sy);
+    const p = space.progress(scroll.y);
     if (Math.abs(p - last) < 0.0002) return;
     last = p;
     render(p);
